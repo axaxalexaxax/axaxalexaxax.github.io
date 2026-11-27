@@ -7,9 +7,10 @@
   --gutter: clamp(24px, 4.2vw, 80px);
   --screen: 100dvh;
   color-scheme: light;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: "Forma DJR Display", "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-synthesis: none;
   font-weight: 400;
+  line-height: 1.5;
   background: var(--paper);
   color: var(--ink);
 }
@@ -82,7 +83,7 @@ svg {
   overscroll-behavior: none;
   scrollbar-width: none;
   overflow-anchor: none;
-  touch-action: pan-y pinch-zoom;
+  touch-action: auto;
   opacity: 0;
   outline: none !important;
 }
@@ -122,9 +123,9 @@ svg {
 .contact-person > span,
 .contact-email > span {
   display: block;
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   margin-top: 5px;
-  color: #e1e1e1;
+  color: #fff;
 }
 
 .contact-email > a {
@@ -234,7 +235,7 @@ svg {
 }
 
 .text-button {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   letter-spacing: 0.045em;
   padding: 12px 0;
   display: inline-flex;
@@ -253,7 +254,8 @@ svg {
 .text-button:hover,
 .contact-email a:hover,
 .footer-contact a:hover {
-  opacity: 0.65;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* Filmabschnitte: Beschriftung und Bedienelemente liegen über dem Video. */
@@ -265,10 +267,16 @@ svg {
 /* Hier steht der Filmtitel mit seiner Quellenangabe. Der ganze Block ist
    zunächst transparent. app.js setzt kurzzeitig .is-described am Player. */
 .film-description {
-  position: absolute;
-  bottom: 64px;
-  left: var(--gutter);
-  right: 210px;
+  position: relative;
+  grid-column: 1;
+  width: fit-content;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0.6rem 1rem;
+  border-radius: 0.3rem;
+  background: rgb(16 16 16 / 88%);
+  overflow-wrap: anywhere;
+  hyphens: auto;
   z-index: 4;
   opacity: 0;
   transform: translateY(8px);
@@ -284,24 +292,23 @@ svg {
 }
 
 .eyebrow {
-  font-size: 0.75rem;
+  font-size: 0.875rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
   line-height: 1.5;
 }
 
 .film-description h2 {
-  font-size: clamp(2rem, 4.8vw, 5rem);
+  font-size: clamp(1.5rem, 3.6vw, 3.75rem);
   font-weight: 400;
-  letter-spacing: -0.045em;
-  line-height: 1.05;
-  margin: 15px 0 14px;
+  letter-spacing: normal;
+  line-height: 1.16;
+  margin: 0.25rem 0 0;
 }
 
 .film-controls {
-  position: absolute;
-  bottom: 64px;
-  right: var(--gutter);
+  position: relative;
+  grid-column: 2;
   z-index: 5;
   display: flex;
   gap: 12px;
@@ -324,16 +331,21 @@ svg {
 }
 
 .media-message {
-  position: absolute;
+  position: relative;
   z-index: 6;
-  bottom: 28px;
-  right: var(--gutter);
-  left: var(--gutter);
-  text-align: right;
-  font-size: 0.8125rem;
+  grid-column: 1 / -1;
+  justify-self: start;
+  padding: 0.35rem 0.65rem;
+  border-radius: 0.3rem;
+  background: #151515;
+  font-size: 0.9375rem;
   line-height: 1.4;
   margin: 0;
   pointer-events: none;
+}
+
+.media-message:empty {
+  display: none;
 }
 
 /* Fotogalerie: Zwei unterschiedlich breite Spalten und individuelle Abstände
@@ -350,7 +362,7 @@ svg {
 
 .gallery-header h2 {
   font-weight: 400;
-  letter-spacing: -0.07em;
+  letter-spacing: -0.045em;
   line-height: 1;
   margin: 26px 0 22px;
   font-size: clamp(3.6rem, 10vw, 10rem);
@@ -365,7 +377,7 @@ svg {
 }
 
 .gallery-note {
-  font-size: 0.8125rem;
+  font-size: 0.9375rem;
   color: #646464;
 }
 
@@ -423,9 +435,9 @@ svg {
   justify-content: space-between;
   gap: 10px;
   margin-top: 16px;
-  font-size: 0.75rem;
+  font-size: 1rem;
   line-height: 1.5;
-  letter-spacing: 0.015em;
+  overflow-wrap: anywhere;
 }
 
 .photo-category {
@@ -462,9 +474,10 @@ svg {
 
 .footer h2 {
   font-size: clamp(5rem, 17vw, 18rem);
-  line-height: 0.9;
-  letter-spacing: -0.075em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   font-weight: 400;
+  overflow-wrap: anywhere;
   margin: 100px 0 60px;
 }
 
@@ -478,7 +491,6 @@ svg {
 
 .footer-contact a {
   font-size: clamp(1.35rem, 3.2vw, 3.5rem);
-  letter-spacing: -0.025em;
   overflow-wrap: anywhere;
 }
 
@@ -495,25 +507,11 @@ svg {
   flex-shrink: 0;
 }
 
-.footer-bottom {
-  border-top: 1px solid #ffffff30;
-  padding-top: 24px;
-  display: flex;
-  justify-content: space-between;
-  align-items: start;
-  gap: 24px;
-  font-size: 0.75rem;
-  line-height: 1.5;
-  color: #aaa;
-}
-
-.footer-bottom a:hover {
-  color: white;
-}
-
 .credits {
-  max-width: 470px;
-  text-align: right;
+  border-top: 1px solid #ffffff40;
+  padding-top: 1.25rem;
+  color: #ddd;
+  font-size: 1rem;
 }
 
 .credits summary {
@@ -570,7 +568,7 @@ svg {
   }
 
   .contact-person > span {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .contact-email {
@@ -583,7 +581,7 @@ svg {
   }
 
   .contact-email > span {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
   }
 
   .close-contact {
@@ -614,25 +612,8 @@ svg {
     min-height: 480px;
   }
 
-  .film-description {
-    bottom: 114px;
-    right: var(--gutter);
-  }
-
   .film-description h2 {
-    font-size: clamp(2rem, 8.5vw, 3.5rem);
-    max-width: 90%;
-    margin: 12px 0;
-  }
-
-  .film-controls {
-    bottom: max(34px, env(safe-area-inset-bottom));
-    gap: 10px;
-  }
-
-  .media-message {
-    bottom: 10px;
-    font-size: 0.75rem;
+    font-size: clamp(1.4rem, 6vw, 2.5rem);
   }
 
   .gallery {
@@ -645,12 +626,12 @@ svg {
 
   .gallery-header h2 {
     font-size: clamp(2.5rem, 12.3vw, 5.8rem);
-    letter-spacing: -0.06em;
+    letter-spacing: -0.035em;
     white-space: nowrap;
   }
 
   .gallery-header h2 span {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     margin: 4px 0 0 3px;
   }
 
@@ -685,7 +666,6 @@ svg {
   }
 
   .photo figcaption {
-    font-size: 0.75rem;
     flex-direction: column;
     gap: 2px;
     margin-top: 12px;
@@ -708,13 +688,13 @@ svg {
   }
 
   .back-top {
-    font-size: 0.75rem;
+    font-size: 0.875rem;
     padding-top: 0;
     gap: 8px;
   }
 
   .footer h2 {
-    font-size: clamp(4.7rem, 19vw, 9rem);
+    font-size: clamp(3rem, 17vw, 9rem);
     margin: 80px 0 40px;
   }
 
@@ -732,21 +712,6 @@ svg {
     margin-left: 10px;
   }
 
-  .footer-bottom {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 22px 10px;
-  }
-
-  .footer-bottom > a {
-    text-align: right;
-  }
-
-  .credits {
-    grid-column: 1/-1;
-    text-align: left;
-  }
-
   .footer-contact p {
     font-size: 0.875rem;
   }
@@ -761,18 +726,6 @@ svg {
 
   .hero-cues {
     bottom: 10px;
-  }
-
-  .film-description {
-    bottom: 35px;
-  }
-
-  .film-description h2 {
-    font-size: 2rem;
-  }
-
-  .film-controls {
-    bottom: 35px;
   }
 
   .regular-film,
@@ -837,7 +790,7 @@ svg {
   text-align: center;
   font-size: clamp(1rem, 2vw, 1.6rem);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  letter-spacing: normal;
 }
 .hero-cues h1 span {
   display: block;
@@ -851,7 +804,14 @@ svg {
 }
 
 /* object-fit: contain hält die Proportionen. Nur der Ausschnitt wird vergrößert. */
+/* Titel, Steuerung und Fehlermeldung haben eigene Rasterplätze über dem Bild. */
 .film-player {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-content: end;
+  align-items: end;
+  gap: 0.75rem 1.25rem;
+  padding: 1rem var(--gutter) max(1.75rem, env(safe-area-inset-bottom));
   position: absolute;
   inset: 0;
   overflow: hidden;
@@ -875,9 +835,6 @@ svg {
   opacity: 1;
   transform: translateY(0);
 }
-.film-description {
-  right: min(45%, 26rem);
-}
 .film-controls {
   gap: 0.5rem;
   flex-wrap: wrap;
@@ -894,7 +851,8 @@ svg {
   padding: 0.65rem 1rem;
   border: 1px solid currentColor;
   border-radius: 2rem;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  line-height: 1.25;
 }
 .film-controls button {
   background: #151515db;
@@ -970,7 +928,7 @@ svg {
   margin: 0;
   font-size: clamp(1.7rem, 4vw, 4rem);
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.035em;
 }
 .gallery-controls {
   font-variant-numeric: tabular-nums;
@@ -1005,20 +963,19 @@ svg {
 }
 .gallery-slide figcaption {
   padding: 0.8rem 0;
-  font-size: 0.875rem;
+  font-size: 1rem;
+  overflow-wrap: anywhere;
 }
 .photo-track:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
 }
 @media (max-width: 760px) {
-  .film-description {
-    right: var(--gutter);
-    bottom: 7rem;
+  .film-player {
+    grid-template-columns: minmax(0, 1fr);
   }
   .film-controls {
-    left: var(--gutter);
-    right: auto;
+    grid-column: 1;
   }
   .film-controls button {
     padding-inline: 0.75rem;
@@ -1031,17 +988,147 @@ svg {
     gap: 0.25rem;
   }
   .hero-cues h1 {
-    font-size: 1rem;
+    font-size: 1.125rem;
   }
   .hero-cues h1 span {
-    font-size: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+/* Unter dem Signet bekommt der Name auf schmalen Handys eine eigene Zeile. */
+@media (max-width: 32rem) {
+  .hero-cues {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    bottom: max(0.75rem, env(safe-area-inset-bottom));
+  }
+  .hero-cues h1 {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+  .work-trigger {
+    justify-self: end;
+  }
+  .hero-logo {
+    max-height: calc(100% - 12rem);
   }
 }
 @media (max-height: 500px) and (orientation: landscape) {
-  .film-controls {
-    bottom: 1rem;
+  .film-player {
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
   }
-  .film-description {
-    bottom: 4.5rem;
-  }
+}
+
+/* Über mich lässt sich oben mit dem nativen details/summary-Element öffnen. */
+.about-panel {
+  grid-column: 1 / -1;
+  border-top: 1px solid #ffffff66;
+}
+.about-panel summary {
+  cursor: pointer;
+  width: fit-content;
+  padding-block: 1rem;
+  font-size: 1.125rem;
+}
+.about-content {
+  display: grid;
+  grid-template-columns: minmax(12rem, 1fr) minmax(0, 1.4fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 5rem);
+  max-width: 64rem;
+  margin: 1rem auto 2.5rem;
+}
+.about-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 65dvh;
+  object-fit: contain;
+  object-position: left top;
+}
+.about-copy h2 {
+  margin: 0 0 1rem;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+}
+.about-copy p, .about-copy dd {
+  margin: 0;
+  line-height: 1.55;
+  max-width: 48ch;
+}
+.about-copy dt {
+  margin: 1.25rem 0 0.25rem;
+  font-weight: 700;
+}
+a.email-button {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0.5em 1em;
+  border: 1px solid currentColor;
+  border-radius: 3em;
+  font-size: 1rem;
+}
+.email-button:hover {
+  color: #151515;
+  background: white;
+}
+
+/* Unterschriften bleiben im Lesefluss, auch nach dem Abspielen oder Wischen. */
+.work-caption, .film-caption {
+  white-space: pre-line;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+.work-caption {
+  display: block;
+  color: #474747;
+  font-size: 1rem;
+  font-weight: 400;
+}
+.film-caption {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0;
+  padding: 1.25rem var(--gutter);
+  background: #151515;
+  color: white;
+}
+.film-caption a,
+figure figcaption a {
+  display: inline-block;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+.photo figcaption:has(.work-caption), .photo figcaption:has(a), .graphic-work figcaption {
+  display: grid;
+  justify-content: start;
+  gap: 0.35rem;
+}
+.graphics {
+  border-top: 1px solid #ccc;
+}
+.graphics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.graphic-work {
+  margin: 0;
+}
+.graphic-work img {
+  width: 100%;
+  height: clamp(14rem, 45vw, 36rem);
+  display: block;
+  object-fit: contain;
+  background: #f2f2ef;
+}
+.graphic-work figcaption {
+  margin-top: 0.75rem;
+}
+@media (max-width: 760px) {
+  .about-panel { grid-row: 3; }
+  .about-content, .graphics-grid { grid-template-columns: minmax(0, 1fr); }
+  .about-photo { max-height: 38dvh; }
 }

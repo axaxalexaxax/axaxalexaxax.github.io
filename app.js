@@ -1,31 +1,40 @@
 // Das Layout steht in styles.css. Eigene Medien kommen aus media/katalog.js.
 "use strict";
 
+// Die Testschrift ist ausschließlich für die Vorschau auf dem eigenen Mac.
+if (location.protocol === "file:" || ["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
+  const previewFonts = document.createElement("link");
+  previewFonts.rel = "stylesheet";
+  previewFonts.href = "assets/font_family/vorschau.css";
+  document.head.append(previewFonts);
+}
+
 const root = document.querySelector(".scroll-root");
 const hero = document.querySelector(".hero-film");
 const stage = document.querySelector(".hero-stage");
 const contact = document.querySelector(".contact-strip");
 const dialog = document.querySelector(".screen-dialog");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const settings = window.PORTFOLIO_DETAILS;
-const samples = window.PORTFOLIO_MEDIA;
-const files = window.PORTFOLIO_DATEIEN;
+const settings = window.PORTFOLIO_DETAILS ?? {};
+const samples = window.PORTFOLIO_MEDIA ?? {};
+const files = window.PORTFOLIO_DATEIEN ?? {};
 const players = [];
 const sources = new Map();
 
-function collection(folder, fallback) {
-  if (!files[folder].length) {
+function collection(folder, fallback = []) {
+  if (!files[folder]?.length) {
     return fallback.map((item) => ({ ...item, sample: true }));
   }
   return files[folder].map((item) => {
     const name = decodeURIComponent(item.src.split("/").pop());
-    return { ...item, ...settings.dateien[name] };
+    return { ...item, ...settings.dateien?.[name] };
   });
 }
 
 const films = collection("videos", samples.videos);
 const selectedPhotos = collection("fotos-display", samples.photos);
 const galleryPhotos = collection("fotos-galerie", samples.gallery);
+const graphics = collection("grafik", []);
 
 function addSource(item) {
   if (item.source) sources.set(item.source, item.credit || item.title);
@@ -181,6 +190,27 @@ function createPlayer(item, index) {
   const video = element.querySelector("video");
   video.muted = true;
   video.setAttribute("aria-label", item.title);
+  // Unter dem Film bleibt auch ein langer Titel ohne Zeitbegrenzung lesbar.
+  const caption = document.createElement("p");
+  caption.id = "filmtext-" + index;
+  caption.className = "film-caption";
+  const workTitle = document.createElement("strong");
+  workTitle.textContent = item.title;
+  caption.append(workTitle);
+  if (item.caption) {
+    if (/^https?:\/\/\S+$/i.test(item.caption)) {
+      const link = document.createElement("a");
+      link.href = item.caption;
+      link.textContent = "Zum vollständigen Video";
+      caption.append(link);
+    } else {
+      const text = document.createElement("span");
+      text.textContent = item.caption;
+      caption.append(text);
+    }
+  }
+  (index === 0 ? hero : host).after(caption);
+  video.setAttribute("aria-describedby", caption.id);
   if (item.poster) video.poster = item.poster;
   if (item.captions) {
     const track = document.createElement("track");
@@ -337,9 +367,25 @@ function measurePage() {
   scheduleUpdate();
 }
 
-document.querySelector(".contact-trigger").onclick = () => scrollToPosition(0);
-document.querySelector(".close-contact").onclick = () =>
+const about = document.querySelector("#ueber-mich");
+const aboutTrigger = document.querySelector(".contact-trigger");
+aboutTrigger.setAttribute("aria-controls", about.id);
+aboutTrigger.setAttribute("aria-expanded", String(about.open));
+about.addEventListener("toggle", () => {
+  aboutTrigger.setAttribute("aria-expanded", String(about.open));
+  scheduleUpdate();
+});
+aboutTrigger.onclick = () => {
+  about.open = true;
+  contact.inert = false;
+  about.querySelector("summary").focus({ preventScroll: true });
+  scrollToPosition(0);
+};
+document.querySelector(".close-contact").onclick = () => {
+  about.open = false;
   scrollToPosition(contact.offsetHeight);
+  aboutTrigger.focus({ preventScroll: true });
+};
 document.querySelector(".back-top").onclick = () =>
   scrollToPosition(contact.offsetHeight);
 document.querySelector(".work-trigger").onclick = () =>
@@ -368,11 +414,9 @@ archiveButton.addEventListener("click", () => {
 
 // Die Auswahl wiederholt das versetzte Vierer-Raster. Die zweite Galerie
 // nutzt natives horizontales Scrollen, sodass Wischen und Trackpad funktionieren.
-function photoFigure(item, index, selected) {
+function photoFigure(item, index, kind) {
   const figure = document.createElement("figure");
-  figure.className = selected
-    ? "photo photo-" + ((index % 4) + 1)
-    : "gallery-slide";
+  figure.className = kind === "selection" ? "photo photo-" + ((index % 4) + 1) : kind;
   const image = document.createElement("img");
   image.loading = "lazy";
   image.decoding = "async";
@@ -381,6 +425,12 @@ function photoFigure(item, index, selected) {
   const title = document.createElement("span");
   title.textContent = item.title;
   caption.append(title);
+  if (item.caption) {
+    const description = document.createElement("span");
+    description.className = "work-caption";
+    description.textContent = item.caption;
+    caption.append(description);
+  }
   if (item.category) {
     const category = document.createElement("span");
     category.className = "photo-category";
@@ -397,15 +447,25 @@ function photoFigure(item, index, selected) {
     },
     { once: true },
   );
-  image.src = item.src;
-  figure.append(image, caption);
+  if (item.pdf) {
+    const link = document.createElement("a");
+    link.href = item.src;
+    link.textContent = "PDF öffnen";
+    link.setAttribute("aria-label", item.title + " als PDF öffnen");
+    caption.append(link);
+  }
+  if (item.preview || !item.pdf) {
+    image.src = item.preview || item.src;
+    figure.append(image);
+  }
+  figure.append(caption);
   addSource(item);
   return figure;
 }
 
 const selection = document.querySelector("#foto-auswahl");
 selectedPhotos.forEach((item, index) =>
-  selection.append(photoFigure(item, index, true)),
+  selection.append(photoFigure(item, index, "selection")),
 );
 if (selectedPhotos[0]?.sample)
   document.querySelector(".gallery-note").textContent =
@@ -421,7 +481,7 @@ const previous = document.querySelector("#zurueck");
 const next = document.querySelector("#weiter");
 const counter = document.querySelector("#bildnummer");
 galleryPhotos.forEach((item, index) =>
-  track.append(photoFigure(item, index, false)),
+  track.append(photoFigure(item, index, "gallery-slide")),
 );
 const slides = [...track.children];
 
@@ -455,11 +515,26 @@ track.addEventListener("keydown", (event) => {
 new ResizeObserver(updateGallery).observe(track);
 updateGallery();
 
+const graphicGrid = document.querySelector("#grafik-auswahl");
+graphics.forEach((item, index) => graphicGrid.append(photoFigure(item, index, "graphic-work")));
+graphicGrid.closest("section").hidden = graphics.length === 0;
+
+const profile = document.querySelector("#profil-angaben");
+for (const [key, label] of [["studium", "Studium"], ["interessen", "Interessen"], ["hobbys", "Hobbys"]]) {
+  if (!settings[key]) continue;
+  const heading = document.createElement("dt");
+  const value = document.createElement("dd");
+  heading.textContent = label;
+  value.textContent = settings[key];
+  profile.append(heading, value);
+}
+
 for (const container of document.querySelectorAll("[data-contact]")) {
   if (settings.email) {
     const link = document.createElement("a");
     link.href = "mailto:" + settings.email;
-    link.textContent = settings.email;
+    link.textContent = "E-Mail senden";
+    link.className = "email-button";
     container.append(link);
   } else {
     const link = document.createElement("a");
@@ -481,6 +556,7 @@ document.querySelector(".credits").hidden = sources.size === 0;
 
 root.addEventListener("scroll", scheduleUpdate, { passive: true });
 window.addEventListener("resize", measurePage);
+document.fonts.ready.then(measurePage);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     players.forEach(stopVideo);

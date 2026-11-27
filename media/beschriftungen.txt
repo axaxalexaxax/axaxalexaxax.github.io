@@ -1,0 +1,186 @@
+# Schreibe deinen Text rechts vom Gleichheitszeichen. Die eckigen Klammern bezeichnen die Datei.
+# Reihenfolge = Position innerhalb dieses Ordners. Kleinere Zahlen kommen zuerst.
+# Beispiel: 15 steht zwischen 10 und 20. Leere Felder kommen ans Ende.
+# Titel = kurzer Werkname (leer: aus dem Dateinamen)
+# Unterschrift = sichtbarer Text unter dem Werk
+# Bei mehreren Zeilen jede Folgezeile mit einem Leerzeichen beginnen.
+# Alternativtext = was auf dem Bild zu sehen ist, für Menschen mit Screenreader
+# Beim Hinzufügen neuer Medien entstehen weitere leere Abschnitte. Deine Texte bleiben erhalten.
+
+[videos/garden_5_no_blur_stutter.mp4]
+Reihenfolge = 10
+Titel = D Fine Us - Instagram Video
+Unterschrift = @d_fine_us @tomerkatz.music
+
+[videos/grocery_store_3.mp4]
+Reihenfolge = 70
+Titel = Prophecy Playground - Grocery Store (2026)
+Unterschrift = @prophecy_playground
+
+[videos/gsr_session_2.mp4]
+Reihenfolge = 20
+Titel = Elway + Grimm Tesla - Gestaltungsspielraum Session (2026)
+Unterschrift = @_eljay_music @timgressler
+
+[videos/halbfinal.MOV]
+Reihenfolge = 30
+Titel = anna - alles 
+Unterschrift = https://www.youtube.com/watch?v=__NxflBGjJE 
+
+[videos/interview_av1.mp4]
+Reihenfolge = 40
+Titel = Interview mit Andreas Arends (Denkmalpfleger & Maurermeister) Ostfriesisches Landesmuseum (Olme) 
+Unterschrift = Ganzes Video im Ostfriesischen Landesmuseum 
+
+
+[videos/orange_day_portfolio_komprimiert.mp4]
+Reihenfolge = 80
+Titel = Orange Day Kurzclip 
+Unterschrift = 
+
+[videos/pocket_final_4k.mp4]
+Reihenfolge = 50
+Titel = Daily LIVE Festival Aufnahmen
+Unterschrift = @daily_e.v.e.n.t.s
+
+[videos/wall_2.mp4]
+Reihenfolge = 90
+Titel = D Fine Us - Instagram Video
+Unterschrift = @d_fine_us @tomerkatz.music
+
+[videos/wall_instrumental.mp4]
+Reihenfolge = 60
+Titel = Prophecy Playground - Instrumental
+Unterschrift = @prophecy_playground
+
+[fotos-display/_AXA4491.jpg]
+Reihenfolge = 10
+Titel = Bild 
+Unterschrift =
+Alternativtext = Ein Musiker sitzt mit einer E-Gitarre vor einem türkisfarbenen Wagen und spielt auf einem kleinen Tasteninstrument.
+
+[fotos-display/_AXA4613.jpg]
+Reihenfolge = 20
+Titel = Bild 
+Unterschrift =
+Alternativtext = Eine Person in Jeans und rotem Pullunder klettert neben einer Wiese über ein Metallgeländer.
+
+[fotos-display/eljay_foto copy.pdf]
+Reihenfolge = 30
+Titel = Bild 
+Unterschrift =
+Alternativtext = Zwei Menschen sitzen auf Steinen am Wasser. Rechts neben ihnen steht der farbige Schriftzug ELJAY.
+
+[fotos-galerie/_AXA2193.jpg]
+Reihenfolge = 10
+Titel = Bild 
+Unterschrift =
+Alternativtext = Eine Person mit Brille sitzt vor einer Hauswand. Im Hintergrund ragen Bäume in den Himmel.
+
+[fotos-galerie/_AXA3287_zoomed.png]
+Reihenfolge = 20
+Titel = Bild 
+Unterschrift =
+Alternativtext = Zwei Personen stehen am Strand, eine von ihnen hält eine akustische Gitarre am Hals.
+
+[fotos-galerie/_AXA3363.jpg]
+Reihenfolge = 30
+Titel = Bild 
+Unterschrift  =
+Alternativtext = Zwei Personen stehen eng beieinander auf einem Weg am Strand und halten eine Gitarre vor sich.
+
+[fotos-galerie/_AXA4269.jpg]
+Reihenfolge = 40
+Titel = Bild 
+Unterschrift =
+Alternativtext = Ein Musiker mit E-Gitarre blickt über die Schulter in die Kamera. Vor ihm liegen Effektgeräte.
+
+[fotos-galerie/_AXA4329.jpg]
+Reihenfolge = 50
+Titel = Bild
+Unterschrift =
+Alternativtext = Ein Musiker sitzt zwischen Verstärker und Tasteninstrument vor einem türkisfarbenen Wagen.
+
+[fotos-galerie/_AXA4354.jpg]
+Reihenfolge = 60
+Titel = Bild
+Unterschrift =
+Alternativtext = Ein Musiker beugt sich über ein Tasteninstrument. Eine helle E-Gitarre liegt quer auf seinem Schoß.
+
+[fotos-galerie/_AXA4372.jpg]
+Reihenfolge = 70
+Titel = Bild
+Unterschrift =
+Alternativtext = Ein Musiker greift an die Geräte neben seiner hellen E-Gitarre.
+
+[fotos-galerie/_AXA4491.jpg]
+Reihenfolge = 80
+Titel = Bild
+Unterschrift =
+Alternativtext = Ein Musiker sitzt mit einer E-Gitarre vor einem türkisfarbenen Wagen und spielt auf einem kleinen Tasteninstrument.
+
+[fotos-galerie/_AXA4581.jpg]
+Reihenfolge = 90
+Titel = Bild
+Unterschrift =
+Alternativtext = Eine Person mit lockigem Haar sitzt mit angewinkelten Beinen im hohen Gras.
+
+[fotos-galerie/_AXA4613.jpg]
+Reihenfolge = 100
+Titel = Bild
+Unterschrift =
+Alternativtext = Eine Person in Jeans und rotem Pullunder klettert neben einer Wiese über ein Metallgeländer.
+
+[fotos-galerie/_AXA4792.jpg]
+Reihenfolge = 110
+Titel = Bild
+Unterschrift =
+Alternativtext = Ein Mann im schwarzen T-Shirt steht vor einer orange beleuchteten Wand.
+
+[fotos-galerie/AMPEL_CIRK_HDR.jpg]
+Reihenfolge = 120
+Titel = Bild Ampel
+Unterschrift =
+Alternativtext = Nachts leuchtet ein rotes Signal über der geschlossenen Schranke eines Bahnübergangs.
+
+[fotos-galerie/eljay_foto copy.pdf]
+Reihenfolge = 130
+Titel = Eljay Portraits mit Logo
+Unterschrift = @_eljay_music_
+Alternativtext = Zwei Menschen sitzen auf Steinen am Wasser. Rechts neben ihnen steht der farbige Schriftzug ELJAY.
+
+[grafik/logo1.pdf]
+Reihenfolge = 10
+Titel = Eljay Logo 1
+Unterschrift =
+Alternativtext = Schwarzer ELJAY-Schriftzug mit einem Gitarrenhals über den Buchstaben.
+
+[grafik/logo3.pdf]
+Reihenfolge = 20
+Titel = Eljay Logo 2
+Unterschrift = @_eljay_music_
+Alternativtext = Handgezeichneter ELJAY-Schriftzug mit grünen und violetten Buchstaben und einem stilisierten Auge.
+
+[grafik/Plakat.png]
+Reihenfolge = 30
+Titel = Fiktive Zigarettenmarke als Testwerbung 1
+Unterschrift =
+Alternativtext = Plakat mit dem seitlichen Porträt einer rauchenden Person, einer Zigarettenschachtel und einem Warnhinweis am unteren Rand.
+
+[grafik/Tafel_Echt.png]
+Reihenfolge = 40
+Titel = Fiktive Zigarettenmarke als Testwerbung 1
+Unterschrift =
+Alternativtext = Eine schwarz-weiße Anzeige mit gezeichneten Zigarettenschachteln hängt über einem verzierten Hauseingang.
+
+[grafik/TAFEL_mit_warnung.png]
+Reihenfolge = 50
+Titel = Fiktive Zigarettenmarke als Testwerbung 2
+Unterschrift =
+Alternativtext = Schwarz-weiße Anzeigenillustration mit drei Zigarettenschachteln, Sternen und einem Warnhinweis.
+
+[grafik/VERSIONFETT.png]
+Reihenfolge = 60
+Titel =  Fiktive Zigarettenmarke als Testwerbung 3 
+Unterschrift =
+Alternativtext = Plakat mit einer Person vor Bäumen, einer gezeichneten Schachtel und dem Schriftzug „Fackeln der Freiheit“.

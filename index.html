@@ -8,10 +8,11 @@
     <meta name="theme-color" content="#ffffff">
     <meta
       name="description"
-      content="Film und Fotografie von Alexander Ismailov aus Emden.">
-    <title>Alexander Ismailov — Film &amp; Fotografie</title>
-    <link rel="icon" href="assets/axolotl.svg" type="image/svg+xml">
+      content="Film, Fotografie und Grafik von Alexander Ismailov aus Emden.">
+    <title>Alexander Ismailov — Film, Fotografie &amp; Grafik</title>
+    <link rel="icon" href="assets/new_logo.svg" type="image/svg+xml">
     <link rel="stylesheet" href="styles.css">
+    <link rel="preload" href="assets/new_logo.svg" as="image">
     <script src="beispielmedien.js" defer></script>
     <script src="media/katalog.js" defer></script>
     <script src="media/details.js" defer></script>
@@ -19,11 +20,11 @@
   </head>
   <body>
     <main class="scroll-root" id="portfolio" tabindex="-1">
-      <aside class="contact-strip" id="kontakt-oben" aria-label="Kontakt">
+      <aside class="contact-strip" id="kontakt-oben" aria-label="Kontakt und Über mich">
         <span class="contact-label">Kontakt</span>
         <div class="contact-person">
           Alexander Ismailov
-          <span>Film &amp; Fotografie · Emden</span>
+          <span>Film, Fotografie &amp; Grafik · Emden</span>
         </div>
         <div class="contact-email" data-contact></div>
         <button
@@ -33,6 +34,18 @@
         >
           ×
         </button>
+        <details class="about-panel" id="ueber-mich">
+          <summary>Über mich</summary>
+          <div class="about-content">
+            <img class="about-photo" src="assets/ueber_mich.JPG"
+              width="3648" height="2736" alt="Porträt von Alexander Ismailov">
+            <div class="about-copy">
+              <h2>Alexander Ismailov</h2>
+              <p>Ich mache Filme, fotografiere und gestalte Grafiken. Hier zeige ich eine Auswahl meiner Arbeiten.</p>
+              <dl id="profil-angaben"></dl>
+            </div>
+          </div>
+        </details>
       </aside>
 
       <header class="hero-film" id="start">
@@ -40,17 +53,17 @@
           <div class="hero-white" aria-hidden="true"></div>
           <img
             class="hero-logo"
-            src="assets/axolotl.svg"
+            src="assets/new_logo.svg"
             alt=""
             width="1000"
             height="915">
           <div class="hero-cues">
             <button class="contact-trigger text-button" type="button">
-              Kontakt
+              Über mich
             </button>
             <h1>
               Alexander Ismailov
-              <span>Film &amp; Fotografie</span>
+              <span>Film · Foto · Grafik</span>
             </h1>
             <button class="work-trigger text-button" type="button">
               Arbeiten
@@ -111,6 +124,11 @@
         </section>
       </section>
 
+      <section class="graphics gallery" aria-labelledby="grafik-titel" hidden>
+        <header class="gallery-header"><h2 id="grafik-titel">Grafik</h2></header>
+        <div class="graphics-grid" id="grafik-auswahl"></div>
+      </section>
+
       <footer class="footer" id="kontakt">
         <div class="footer-top">
           <span class="eyebrow">Alexander Ismailov</span>
@@ -122,18 +140,15 @@
         <div class="footer-contact">
           <div data-contact></div>
           <p>
-            Film &amp; Fotografie
+            Film, Fotografie &amp; Grafik
             <br>
             Emden, Deutschland
           </p>
         </div>
-        <div class="footer-bottom">
-          <a href="assets/axolotl.svg" download>Axolotl-Signet</a>
-          <details class="credits">
-            <summary>Medienquellen</summary>
-            <ul id="quellen"></ul>
-          </details>
-        </div>
+        <details class="credits" hidden>
+          <summary>Medienquellen</summary>
+          <ul id="quellen"></ul>
+        </details>
       </footer>
     </main>
 

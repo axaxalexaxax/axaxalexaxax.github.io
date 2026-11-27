@@ -17,7 +17,11 @@ class Vorschau(SimpleHTTPRequestHandler):
         self.rest = None
         pfad = urlsplit(self.path).path
         if pfad == "/media/katalog.js":
-            aktualisieren()
+            try:
+                aktualisieren()
+            except ValueError as fehler:
+                # Während der Texteingabe bleibt der letzte gültige Katalog sichtbar.
+                self.log_error("%s", fehler)
 
         datei = Path(self.translate_path(pfad))
         bereich = re.fullmatch(r"bytes=(\d*)-(\d*)", self.headers.get("Range", ""))
