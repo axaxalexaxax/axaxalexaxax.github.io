@@ -472,6 +472,39 @@ svg {
   gap: 24px;
 }
 
+.footer-imprint, .imprint a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.document-page, .document-page body {
+  height: auto;
+  overflow: visible;
+  overscroll-behavior: auto;
+}
+
+.imprint {
+  max-width: 44rem;
+  margin-inline: auto;
+  padding: clamp(2rem, 8vw, 6rem) var(--gutter);
+  overflow-wrap: anywhere;
+}
+
+.imprint h1 {
+  margin: 2rem 0;
+  font-size: clamp(2.5rem, 7vw, 4.5rem);
+  line-height: 1.1;
+}
+
+.imprint h2 {
+  margin: 2rem 0 0.5rem;
+  font-size: 1.25rem;
+}
+
+.imprint address {
+  font-style: normal;
+}
+
 .footer h2 {
   font-size: clamp(5rem, 17vw, 18rem);
   line-height: 1;

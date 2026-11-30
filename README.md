@@ -53,6 +53,8 @@ python3 scripts/vorschau.py
 
 ## Verhalten anpassen
 
+- Bei mindestens 65 % Sichtbarkeit startet ein Film nach einer Sekunde stumm. Beim schnellen Vorbeiscrollen wird der Timer verworfen. Mit „Abspielen“ oder „Ton“ startet der Film sofort. Bei aktivierter Bewegungsreduktion oder einem vom Browser gemeldeten Datensparmodus startet er nur auf Wunsch. Wartezeit und Sichtbarkeit stehen in `app.js` bei `dwellTime` und `autoplayVisibility`.
+- Das Impressum ist im Footer verlinkt. Anschrift, Kontakt und Wirtschafts-Identifikationsnummer stehen in `impressum.html`. Bei einer Änderung der E-Mail-Adresse auch `media/details.js` anpassen.
 - `app.js`: In `measureCrop` legt der Faktor 1.12 den zusätzlichen Anfangszoom fest. `changeFrame` steuert Ausschnitt, Originalformat und Vollbild. Escape oder „Verkleinern“ führt zum Ausschnitt zurück.
 - `styles.css`: Die Abschnitte zum Videorahmen, zum versetzten Foto-Raster und zur Wischgalerie bestimmen Größen und Übergänge. Die Einstellung für reduzierte Bewegung wird berücksichtigt.
 - `app.js`: `photoFigure` erzeugt die Bildunterschriften. Die Galerie verwendet natives horizontales Scrollen mit Einrastpunkten sowie Pfeilbuttons und Pfeiltasten.

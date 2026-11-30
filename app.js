@@ -134,18 +134,33 @@ dialog.addEventListener("cancel", (event) => {
 });
 
 function prepareVideo(player) {
+  // Erst eine Wiedergabeanforderung gibt dem Browser die Medien-URL.
   if (!player.video.hasAttribute("src") || player.video.error) {
+    const track = player.video.querySelector("track");
+    if (track) track.src = player.item.captions;
     player.video.src = player.item.src;
     player.video.load();
   }
 }
 
-async function startVideo(player) {
+function playSoundtrack(player) {
+  if (!player.audio || player.sound.getAttribute("aria-pressed") !== "true") return;
+  if (!player.audio.hasAttribute("src")) player.audio.src = player.item.audio;
+  return player.audio.play();
+}
+
+async function startVideo(player, automatic = false) {
+  for (const other of players) {
+    if (other !== player && !other.video.paused) stopVideo(other);
+  }
   prepareVideo(player);
   try {
-    await player.video.play();
+    await Promise.all([player.video.play(), playSoundtrack(player)]);
   } catch (error) {
-    if (error.name !== "AbortError" && player.video.error) {
+    if (automatic && error.name === "NotAllowedError") {
+      // Einige Mobilbrowser erlauben den Start nur über den Abspielknopf.
+      releaseVideo(player);
+    } else if (error.name !== "AbortError") {
       player.status.textContent =
         "Film konnte nicht geladen werden. Mit Abspielen erneut versuchen.";
     }
@@ -165,6 +180,21 @@ function stopVideo(player) {
   player.element.classList.remove("is-described");
 }
 
+function releaseVideo(player) {
+  if (!player.video.hasAttribute("src")) return;
+  // Beim Weiterscrollen den Download beenden und die Abspielposition merken.
+  if (player.video.readyState >= HTMLMediaElement.HAVE_METADATA) {
+    player.resumeAt = player.video.currentTime;
+  }
+  stopVideo(player);
+  player.video.removeAttribute("src");
+  player.video.load();
+  if (player.audio?.hasAttribute("src")) {
+    player.audio.removeAttribute("src");
+    player.audio.load();
+  }
+}
+
 function showTitle(player) {
   player.element.classList.add("is-described");
   clearTimeout(player.titleTimer);
@@ -173,6 +203,16 @@ function showTitle(player) {
     4200,
   );
 }
+
+// Auch im aufgeklappten Archiv laden zunächst nur die sichtbaren Standbilder.
+const posters = new IntersectionObserver((entries) => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      entry.target.poster = entry.target.dataset.poster;
+      posters.unobserve(entry.target);
+    }
+  }
+}, { root, rootMargin: "120px 0px" });
 
 function createPlayer(item, index) {
   const host = index === 0 ? stage : document.createElement("section");
@@ -211,14 +251,16 @@ function createPlayer(item, index) {
   }
   (index === 0 ? hero : host).after(caption);
   video.setAttribute("aria-describedby", caption.id);
-  if (item.poster) video.poster = item.poster;
+  if (item.poster) {
+    video.dataset.poster = item.poster;
+    posters.observe(video);
+  }
   if (item.captions) {
     const track = document.createElement("track");
     Object.assign(track, {
       kind: "captions",
       srclang: "de",
       label: "Deutsch",
-      src: item.captions,
     });
     video.append(track);
   }
@@ -233,20 +275,20 @@ function createPlayer(item, index) {
     frame: element.querySelector('[data-action="frame"]'),
     sound: element.querySelector('[data-action="sound"]'),
     status: element.querySelector(".media-message"),
-    manualPause: false,
+    resumeAt: 0,
+    manuallyPaused: false,
   };
   if (player.audio) {
     player.audio.preload = "none";
     player.audio.loop = true;
-    player.audio.src = item.audio;
   }
   element.querySelector("h2").textContent = item.title;
   element.querySelector(".eyebrow").textContent = item.sample
     ? "Beispielfilm · " + (item.provider || "Mixkit")
     : "Film";
   player.play.addEventListener("click", () => {
-    player.manualPause = !video.paused;
-    if (player.manualPause) stopVideo(player);
+    player.manuallyPaused = !video.paused;
+    if (player.manuallyPaused) stopVideo(player);
     else startVideo(player);
     showTitle(player);
   });
@@ -254,18 +296,11 @@ function createPlayer(item, index) {
     if (player.sound.getAttribute("aria-pressed") === "true")
       return mute(player);
     players.forEach(mute);
-    prepareVideo(player);
-    player.manualPause = false;
     video.muted = Boolean(player.audio);
     player.sound.setAttribute("aria-pressed", "true");
-    try {
-      await Promise.all([video.play(), player.audio?.play()]);
-      showTitle(player);
-    } catch {
-      mute(player);
-      player.status.textContent =
-        "Wiedergabe fehlgeschlagen. Bitte erneut versuchen.";
-    }
+    player.manuallyPaused = false;
+    await startVideo(player);
+    showTitle(player);
   });
   video.addEventListener("playing", () => {
     player.status.textContent = "";
@@ -280,7 +315,13 @@ function createPlayer(item, index) {
     player.status.textContent =
       "Film nicht erreichbar. Mit Abspielen erneut versuchen.";
   });
-  video.addEventListener("loadedmetadata", () => measureCrop(player));
+  video.addEventListener("loadedmetadata", () => {
+    if (player.resumeAt > 0) {
+      video.currentTime = player.resumeAt;
+      player.resumeAt = 0;
+    }
+    measureCrop(player);
+  });
   video.addEventListener("click", () => showTitle(player));
   player.frame.addEventListener("click", () => changeFrame(player));
   new ResizeObserver(() => measureCrop(player)).observe(element);
@@ -296,6 +337,23 @@ const clamp = (value) => Math.max(0, Math.min(1, value));
 let currentPlayer = null;
 let animationFrame = 0;
 let previousContactHeight = 0;
+const dwellTime = 1000;
+const autoplayVisibility = 0.65;
+let autoplayCandidate = null;
+let autoplayTimer;
+
+function scheduleAutoplay(player) {
+  if (player === autoplayCandidate) return;
+  clearTimeout(autoplayTimer);
+  autoplayCandidate = player;
+  if (!player) return;
+  autoplayTimer = setTimeout(() => {
+    if (document.hidden || reducedMotion.matches || navigator.connection?.saveData ||
+        player.manuallyPaused || !player.video.paused) return;
+    mute(player);
+    startVideo(player, true);
+  }, dwellTime);
+}
 
 function scrollToPosition(top) {
   root.scrollTo({
@@ -334,11 +392,13 @@ function update() {
   let next = null;
   let best = 0.34;
   for (const player of players) {
-    if (player === firstPlayer && !revealed) continue;
     const rect = player.host.getBoundingClientRect();
-    if (!rect.height) continue;
     const visible =
       Math.min(root.clientHeight, rect.bottom) - Math.max(0, rect.top);
+    if (!rect.height || visible <= 0 || (player === firstPlayer && !revealed)) {
+      if (player !== fullscreenPlayer) releaseVideo(player);
+      continue;
+    }
     const ratio = visible / Math.min(root.clientHeight, rect.height);
     if (ratio > best) {
       best = ratio;
@@ -346,12 +406,13 @@ function update() {
     }
   }
   next = fullscreenPlayer || next;
+  const autoAllowed = !reducedMotion.matches && !navigator.connection?.saveData;
+  scheduleAutoplay(autoAllowed && (fullscreenPlayer || best >= autoplayVisibility) ? next : null);
   if (currentPlayer === next) return;
   if (currentPlayer) stopVideo(currentPlayer);
   currentPlayer = next;
   if (next) {
     showTitle(next);
-    if (!reducedMotion.matches && !next.manualPause) startVideo(next);
   }
 }
 
@@ -559,13 +620,16 @@ window.addEventListener("resize", measurePage);
 document.fonts.ready.then(measurePage);
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
-    players.forEach(stopVideo);
+    scheduleAutoplay(null);
+    players.forEach(releaseVideo);
     currentPlayer = null;
   } else scheduleUpdate();
 });
 reducedMotion.addEventListener("change", () => {
   if (reducedMotion.matches) players.forEach(stopVideo);
+  scheduleUpdate();
 });
+navigator.connection?.addEventListener("change", scheduleUpdate);
 if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 measurePage();
 update();
