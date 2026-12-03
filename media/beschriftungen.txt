@@ -19,7 +19,7 @@ Unterschrift = @prophecy_playground
 
 [videos/gsr_session_2.mp4]
 Reihenfolge = 20
-Titel = Elway + Grimm Tesla - Gestaltungsspielraum Session (2026)
+Titel = Eljay + Grimm Tesla - Gestaltungsspielraum Session (2026)
 Unterschrift = @_eljay_music @timgressler
 
 [videos/halbfinal.MOV]
@@ -184,3 +184,9 @@ Reihenfolge = 60
 Titel =  Fiktive Zigarettenmarke als Testwerbung 3 
 Unterschrift =
 Alternativtext = Plakat mit einer Person vor Bäumen, einer gezeichneten Schachtel und dem Schriftzug „Fackeln der Freiheit“.
+
+[audio/Darkus_alex.wav]
+Reihenfolge = 10
+Titel = Darkus
+Unterschrift = Beispieltext: Produktion, Mix und Master von Alexander Ismailov.
+ Hier steht später eine kurze Beschreibung des Stücks.

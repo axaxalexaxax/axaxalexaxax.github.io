@@ -1,0 +1,122 @@
+---
+import "../styles/global.css";
+import Logo from "../assets/logo.svg";
+import { profil } from "../data/profil";
+
+interface Props {
+  titel?: string;
+  beschreibung?: string;
+  startseite?: boolean;
+}
+const {
+  titel = `${profil.name} — Film, Fotografie & Grafik`,
+  beschreibung = `Film, Fotografie und Grafik von ${profil.name} aus ${profil.ort}.`,
+  startseite = false,
+} = Astro.props;
+
+const nav = [
+  { href: "/#film", text: "Film" },
+  { href: "/#audio", text: "Audio" },
+  { href: "/#fotografie", text: "Fotografie" },
+  { href: "/#grafik", text: "Grafik" },
+  { href: "/#ueber-mich", text: "Über mich" },
+  { href: "/#kontakt", text: "Kontakt" },
+];
+const jahr = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add("js");</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#ffffff" />
+    <title>{titel}</title>
+    <meta name="description" content={beschreibung} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <meta property="og:title" content={titel} />
+    <meta property="og:description" content={beschreibung} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body class="min-h-dvh">
+    <a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:bg-paper focus:px-3 focus:py-2">
+      Zum Inhalt springen
+    </a>
+
+    <header
+      id="kopf"
+      class="fixed inset-x-0 top-0 z-40 border-b border-transparent bg-paper/80 backdrop-blur-md transition-colors data-[gescrollt]:border-line"
+      data-startseite={startseite || undefined}
+    >
+      <div class="wrap flex h-16 items-center justify-between gap-6">
+        <a href="/" class="group flex items-center gap-3" aria-label={`${profil.name} – zur Startseite`}>
+          <span class="kopf-logo block"><Logo class="h-6 w-auto transition-transform duration-300 group-hover:-rotate-6" aria-hidden="true" /></span>
+          <span class="text-[15px] font-medium tracking-tight">{profil.name}</span>
+        </a>
+
+        <nav aria-label="Hauptnavigation" class="hidden md:block">
+          <ul class="flex items-center gap-7 text-sm">
+            {nav.map((n) => (
+              <li><a href={n.href} class="text-muted transition-colors hover:text-ink">{n.text}</a></li>
+            ))}
+          </ul>
+        </nav>
+
+        <button
+          id="menue-knopf"
+          type="button"
+          class="-mr-2 flex h-10 items-center gap-2 px-2 text-sm md:hidden"
+          aria-expanded="false"
+          aria-controls="menue"
+        >
+          <span>Menü</span>
+          <span class="relative block h-3 w-4" aria-hidden="true">
+            <span class="absolute top-0 left-0 h-px w-4 bg-ink transition-transform"></span>
+            <span class="absolute bottom-0 left-0 h-px w-4 bg-ink transition-transform"></span>
+          </span>
+        </button>
+      </div>
+
+      <nav id="menue" aria-label="Mobile Navigation" class="hidden border-t border-line bg-paper md:hidden">
+        <ul class="wrap flex flex-col py-3">
+          {nav.map((n) => (
+            <li><a href={n.href} class="block py-3 text-2xl tracking-tight">{n.text}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </header>
+
+    <main id="inhalt">
+      <slot />
+    </main>
+
+    <footer class="border-t border-line">
+      <div class="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
+        <p>© {jahr} {profil.name} · {profil.ort}</p>
+        <a href="/impressum/" class="link">Impressum</a>
+      </div>
+    </footer>
+
+    <script>
+      import "../scripts/scroll";
+
+      const knopf = document.getElementById("menue-knopf")!;
+      const menue = document.getElementById("menue")!;
+
+      const schliessen = () => {
+        menue.classList.add("hidden");
+        knopf.setAttribute("aria-expanded", "false");
+      };
+      knopf.addEventListener("click", () => {
+        const offen = menue.classList.toggle("hidden") === false;
+        knopf.setAttribute("aria-expanded", String(offen));
+      });
+      menue.addEventListener("click", (e) => {
+        if ((e.target as HTMLElement).closest("a")) schliessen();
+      });
+      addEventListener("keydown", (e) => e.key === "Escape" && schliessen());
+    </script>
+  </body>
+</html>

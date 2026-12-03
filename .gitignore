@@ -1,3 +1,15 @@
+# Abhängigkeiten und Build
+node_modules/
+dist/
+.astro/
+
+# Originale bleiben nur auf deinem Rechner. Ins Repo kommen nur die
+# optimierten Versionen (src/assets/medien, public/videos).
+# Die Beschriftungen werden aber mit hochgeladen.
+media/*/
+
+# Alte Seite als lokale Sicherung
+_alte-seite/
+
 .DS_Store
-__pycache__/
-assets/font_family/*-Testing.ttf
+Thumbs.db

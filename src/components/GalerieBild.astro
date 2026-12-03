@@ -1,0 +1,45 @@
+---
+// Ein Bild, das in der Lightbox (PhotoSwipe) groß geöffnet werden kann.
+// Vorschau: AVIF/WebP in passenden Größen. Großansicht: WebP bis 2560 px.
+import { Picture, getImage } from "astro:assets";
+import type { MitBild } from "../lib/medien";
+
+interface Props {
+  werk: MitBild;
+  sizes: string;
+  class?: string;
+  bildClass?: string;
+  eager?: boolean;
+}
+const { werk, sizes, class: klasse = "", bildClass = "", eager = false } = Astro.props;
+const { image } = werk;
+
+const breiten = [1280, 1920, 2560].filter((b) => b < image.width).concat(image.width);
+const gross = await Promise.all(breiten.map((width) => getImage({ src: image, width, format: "webp", quality: 82 })));
+const groesste = gross.at(-1)!;
+const srcset = gross.map((g) => `${g.src} ${g.attributes.width}w`).join(", ");
+const beschriftung = [werk.titel !== "Bild" ? werk.titel : "", werk.unterschrift].filter(Boolean).join(" — ");
+---
+
+<a
+  href={groesste.src}
+  data-pswp-width={image.width}
+  data-pswp-height={image.height}
+  data-pswp-srcset={srcset}
+  data-beschriftung={beschriftung}
+  class:list={["group relative block overflow-hidden bg-soft", klasse]}
+  aria-label={`${werk.alt || werk.titel} – groß anzeigen`}
+>
+  <Picture
+    src={image}
+    alt={werk.alt}
+    formats={["avif"]}
+    fallbackFormat="webp"
+    widths={[400, 640, 960, 1280, 1920].filter((b) => b < image.width)}
+    sizes={sizes}
+    quality={72}
+    loading={eager ? "eager" : "lazy"}
+    decoding="async"
+    class:list={["h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]", bildClass]}
+  />
+</a>
