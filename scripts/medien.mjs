@@ -27,12 +27,15 @@ const MEDIA = path.join(ROOT, "media");
 const TEXTE = path.join(MEDIA, "beschriftungen.txt");
 const BILD_ZIEL = path.join(ROOT, "src", "assets", "medien");
 const VIDEO_ZIEL = path.join(ROOT, "public", "videos");
+const AUDIO_ZIEL = path.join(ROOT, "public", "audio");
 const KATALOG = path.join(ROOT, "src", "data", "medien.json");
 const ALLE = process.argv.includes("--alle");
 
 const FOTOS = new Set([".jpg", ".jpeg", ".png", ".webp", ".avif", ".tif", ".tiff"]);
 const FILME = new Set([".mp4", ".mov", ".m4v", ".webm", ".mkv"]);
+const TOENE = new Set([".wav", ".aif", ".aiff", ".flac", ".mp3", ".m4a", ".ogg", ".opus"]);
 const ORDNER = {
+  audio: TOENE,
   videos: FILME,
   "fotos-display": new Set([...FOTOS, ".pdf"]),
   "fotos-galerie": new Set([...FOTOS, ".pdf"]),
@@ -236,6 +239,58 @@ async function videoVerarbeiten(datei, slugName) {
   };
 }
 
+// ---------- Audio ----------
+// Zwei Versionen: "hoch" (AAC 192 kbit/s) für gute Verbindungen, "niedrig"
+// (AAC 96 kbit/s) für Datensparmodus/langsames Netz. Dazu eine Wellenform.
+
+const BALKEN = 160;
+
+async function audioVerarbeiten(datei, slugName) {
+  const quelle = path.join(MEDIA, "audio", datei);
+  const ordner = path.join(AUDIO_ZIEL, slugName);
+  const wellenDatei = path.join(ordner, "wellenform.json");
+
+  if (!(await istAktuell(quelle, wellenDatei))) {
+    await fs.rm(ordner, { recursive: true, force: true });
+    await fs.mkdir(ordner, { recursive: true });
+    console.log(`  Audio  ${datei} …`);
+    for (const [name, rate] of [["hoch", "192k"], ["niedrig", "96k"]]) {
+      await run(ffmpegPath, [
+        "-y", "-v", "error", "-i", quelle, "-vn", "-map_metadata", "-1",
+        "-c:a", "aac", "-b:a", rate, "-ac", "2", "-ar", "44100",
+        "-movflags", "+faststart", path.join(ordner, `${name}.m4a`),
+      ]);
+    }
+
+    // Wellenform: Ton als Mono-Rohdaten lesen und pro Balken den Spitzenwert nehmen.
+    const { stdout } = await run(
+      ffmpegPath,
+      ["-v", "error", "-i", quelle, "-ac", "1", "-ar", "8000", "-f", "s16le", "-"],
+      { encoding: "buffer", maxBuffer: 512 * 1024 * 1024 },
+    );
+    const proben = new Int16Array(stdout.buffer, stdout.byteOffset, Math.floor(stdout.length / 2));
+    const proBalken = Math.max(1, Math.floor(proben.length / BALKEN));
+    const werte = Array.from({ length: BALKEN }, (_, i) => {
+      let spitze = 0;
+      for (let j = i * proBalken; j < Math.min((i + 1) * proBalken, proben.length); j++) {
+        spitze = Math.max(spitze, Math.abs(proben[j]));
+      }
+      return spitze;
+    });
+    const max = Math.max(...werte, 1);
+    const wellenform = werte.map((w) => Math.round((w / max) * 1000) / 1000);
+    const dauer = Math.round(proben.length / 8000);
+    await fs.writeFile(wellenDatei, JSON.stringify({ dauer, wellenform }), "utf8");
+  }
+
+  const { dauer, wellenform } = JSON.parse(await fs.readFile(wellenDatei, "utf8"));
+  return {
+    audio: { hoch: `audio/${slugName}/hoch.m4a`, niedrig: `audio/${slugName}/niedrig.m4a` },
+    dauer,
+    wellenform,
+  };
+}
+
 // ---------- Ablauf ----------
 
 async function main() {
@@ -259,7 +314,7 @@ async function main() {
       if (!texte.has(schluessel)) {
         neueAbschnitte.push(
           `\n[${schluessel}]\nReihenfolge =\nTitel =\nUnterschrift =` +
-            (ordner === "videos" ? "" : "\nAlternativtext =") + "\n",
+            (ordner === "videos" || ordner === "audio" ? "" : "\nAlternativtext =") + "\n",
         );
         texte.set(schluessel, {});
       }
@@ -271,9 +326,12 @@ async function main() {
       try {
         const medien = ordner === "videos"
           ? await videoVerarbeiten(datei, s)
-          : await bildVerarbeiten(ordner, datei, s);
-        benutzt.add(path.join(ROOT, "src", medien.bild));
+          : ordner === "audio"
+            ? await audioVerarbeiten(datei, s)
+            : await bildVerarbeiten(ordner, datei, s);
+        if (medien.bild) benutzt.add(path.join(ROOT, "src", medien.bild));
         if (medien.hls) benutzt.add(path.join(VIDEO_ZIEL, s));
+        if (medien.audio) benutzt.add(path.join(AUDIO_ZIEL, s));
         const reihenfolge = Number.parseFloat(t.reihenfolge);
         eintraege.push({
           id: s,
@@ -307,9 +365,10 @@ async function main() {
       if (!benutzt.has(p)) await fs.rm(p, { force: true });
     }
   }
-  if (existsSync(VIDEO_ZIEL)) {
-    for (const d of await fs.readdir(VIDEO_ZIEL)) {
-      const p = path.join(VIDEO_ZIEL, d);
+  for (const ziel of [VIDEO_ZIEL, AUDIO_ZIEL]) {
+    if (!existsSync(ziel)) continue;
+    for (const d of await fs.readdir(ziel)) {
+      const p = path.join(ziel, d);
       if (!benutzt.has(p)) await fs.rm(p, { recursive: true, force: true });
     }
   }

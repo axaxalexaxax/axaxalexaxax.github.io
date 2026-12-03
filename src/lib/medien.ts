@@ -30,7 +30,17 @@ function mitBild(liste: Werk[] = []): MitBild[] {
   });
 }
 
-const k = katalog as Record<string, Werk[]>;
+export interface Hoerprobe {
+  id: string;
+  titel: string;
+  unterschrift: string;
+  audio: { hoch: string; niedrig: string };
+  dauer: number;
+  wellenform: number[];
+}
+
+const k = katalog as unknown as Record<string, Werk[]>;
+export const hoerproben = ((katalog as unknown as Record<string, Hoerprobe[]>)["audio"] ?? []);
 export const filme = mitBild(k["videos"]);
 export const fotosAuswahl = mitBild(k["fotos-display"]);
 export const fotosGalerie = mitBild(k["fotos-galerie"]);

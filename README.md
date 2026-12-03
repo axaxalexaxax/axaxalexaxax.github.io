@@ -16,6 +16,7 @@ npm install
    - `media/fotos-display/` – die großen ausgewählten Fotos
    - `media/fotos-galerie/` – Fotos für die Galerie
    - `media/grafik/` – Grafiken (png, jpg, pdf)
+   - `media/audio/` – Hörproben (wav, aiff, flac, mp3, …)
 2. Aufbereiten:
    ```powershell
    npm run medien

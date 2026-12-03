@@ -184,3 +184,9 @@ Reihenfolge = 60
 Titel =  Fiktive Zigarettenmarke als Testwerbung 3 
 Unterschrift =
 Alternativtext = Plakat mit einer Person vor Bäumen, einer gezeichneten Schachtel und dem Schriftzug „Fackeln der Freiheit“.
+
+[audio/Darkus_alex.wav]
+Reihenfolge = 10
+Titel = Darkus
+Unterschrift = Beispieltext: Produktion, Mix und Master von Alexander Ismailov.
+ Hier steht später eine kurze Beschreibung des Stücks.
