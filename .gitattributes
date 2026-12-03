@@ -1,0 +1,8 @@
+# Textdateien einheitlich mit LF speichern
+* text=auto eol=lf
+
+# HLS-Videostücke (.ts) sind Videos, kein TypeScript – nie umwandeln
+public/videos/** binary
+*.jpg binary
+*.png binary
+*.webp binary

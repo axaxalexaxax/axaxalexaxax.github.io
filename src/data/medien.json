@@ -1,0 +1,369 @@
+{
+  "videos": [
+    {
+      "id": "garden-5-no-blur-stutter",
+      "datei": "videos/garden_5_no_blur_stutter.mp4",
+      "titel": "D Fine Us - Instagram Video",
+      "unterschrift": "@d_fine_us @tomerkatz.music",
+      "alt": "D Fine Us - Instagram Video",
+      "reihenfolge": 10,
+      "hls": "videos/garden-5-no-blur-stutter/master.m3u8",
+      "bild": "assets/medien/videos/garden-5-no-blur-stutter.jpg",
+      "width": 1080,
+      "height": 1920,
+      "dauer": 30
+    },
+    {
+      "id": "gsr-session-2",
+      "datei": "videos/gsr_session_2.mp4",
+      "titel": "Eljay + Grimm Tesla - Gestaltungsspielraum Session (2026)",
+      "unterschrift": "@_eljay_music @timgressler",
+      "alt": "Eljay + Grimm Tesla - Gestaltungsspielraum Session (2026)",
+      "reihenfolge": 20,
+      "hls": "videos/gsr-session-2/master.m3u8",
+      "bild": "assets/medien/videos/gsr-session-2.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "halbfinal",
+      "datei": "videos/halbfinal.MOV",
+      "titel": "anna - alles",
+      "unterschrift": "https://www.youtube.com/watch?v=__NxflBGjJE",
+      "alt": "anna - alles",
+      "reihenfolge": 30,
+      "hls": "videos/halbfinal/master.m3u8",
+      "bild": "assets/medien/videos/halbfinal.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "interview-av1",
+      "datei": "videos/interview_av1.mp4",
+      "titel": "Interview mit Andreas Arends (Denkmalpfleger & Maurermeister) Ostfriesisches Landesmuseum (Olme)",
+      "unterschrift": "Ganzes Video im Ostfriesischen Landesmuseum",
+      "alt": "Interview mit Andreas Arends (Denkmalpfleger & Maurermeister) Ostfriesisches Landesmuseum (Olme)",
+      "reihenfolge": 40,
+      "hls": "videos/interview-av1/master.m3u8",
+      "bild": "assets/medien/videos/interview-av1.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "pocket-final-4k",
+      "datei": "videos/pocket_final_4k.mp4",
+      "titel": "Daily LIVE Festival Aufnahmen",
+      "unterschrift": "@daily_e.v.e.n.t.s",
+      "alt": "Daily LIVE Festival Aufnahmen",
+      "reihenfolge": 50,
+      "hls": "videos/pocket-final-4k/master.m3u8",
+      "bild": "assets/medien/videos/pocket-final-4k.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "wall-instrumental",
+      "datei": "videos/wall_instrumental.mp4",
+      "titel": "Prophecy Playground - Instrumental",
+      "unterschrift": "@prophecy_playground",
+      "alt": "Prophecy Playground - Instrumental",
+      "reihenfolge": 60,
+      "hls": "videos/wall-instrumental/master.m3u8",
+      "bild": "assets/medien/videos/wall-instrumental.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "grocery-store-3",
+      "datei": "videos/grocery_store_3.mp4",
+      "titel": "Prophecy Playground - Grocery Store (2026)",
+      "unterschrift": "@prophecy_playground",
+      "alt": "Prophecy Playground - Grocery Store (2026)",
+      "reihenfolge": 70,
+      "hls": "videos/grocery-store-3/master.m3u8",
+      "bild": "assets/medien/videos/grocery-store-3.jpg",
+      "width": 1920,
+      "height": 1080,
+      "dauer": 30
+    },
+    {
+      "id": "orange-day-portfolio-komprimiert",
+      "datei": "videos/orange_day_portfolio_komprimiert.mp4",
+      "titel": "Orange Day Kurzclip",
+      "unterschrift": "",
+      "alt": "Orange Day Kurzclip",
+      "reihenfolge": 80,
+      "hls": "videos/orange-day-portfolio-komprimiert/master.m3u8",
+      "bild": "assets/medien/videos/orange-day-portfolio-komprimiert.jpg",
+      "width": 1280,
+      "height": 720,
+      "dauer": 30
+    },
+    {
+      "id": "wall-2",
+      "datei": "videos/wall_2.mp4",
+      "titel": "D Fine Us - Instagram Video",
+      "unterschrift": "@d_fine_us @tomerkatz.music",
+      "alt": "D Fine Us - Instagram Video",
+      "reihenfolge": 90,
+      "hls": "videos/wall-2/master.m3u8",
+      "bild": "assets/medien/videos/wall-2.jpg",
+      "width": 1080,
+      "height": 1920,
+      "dauer": 27
+    }
+  ],
+  "fotos-display": [
+    {
+      "id": "axa4491",
+      "datei": "fotos-display/_AXA4491.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker sitzt mit einer E-Gitarre vor einem türkisfarbenen Wagen und spielt auf einem kleinen Tasteninstrument.",
+      "reihenfolge": 10,
+      "bild": "assets/medien/fotos-display/axa4491.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "axa4613",
+      "datei": "fotos-display/_AXA4613.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Eine Person in Jeans und rotem Pullunder klettert neben einer Wiese über ein Metallgeländer.",
+      "reihenfolge": 20,
+      "bild": "assets/medien/fotos-display/axa4613.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "eljay-foto-copy",
+      "datei": "fotos-display/eljay_foto copy.pdf",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Zwei Menschen sitzen auf Steinen am Wasser. Rechts neben ihnen steht der farbige Schriftzug ELJAY.",
+      "reihenfolge": 30,
+      "bild": "assets/medien/fotos-display/eljay-foto-copy.jpg",
+      "width": 1707,
+      "height": 2560
+    }
+  ],
+  "fotos-galerie": [
+    {
+      "id": "axa2193",
+      "datei": "fotos-galerie/_AXA2193.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Eine Person mit Brille sitzt vor einer Hauswand. Im Hintergrund ragen Bäume in den Himmel.",
+      "reihenfolge": 10,
+      "bild": "assets/medien/fotos-galerie/axa2193.jpg",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "axa3287-zoomed",
+      "datei": "fotos-galerie/_AXA3287_zoomed.png",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Zwei Personen stehen am Strand, eine von ihnen hält eine akustische Gitarre am Hals.",
+      "reihenfolge": 20,
+      "bild": "assets/medien/fotos-galerie/axa3287-zoomed.jpg",
+      "width": 2560,
+      "height": 2281
+    },
+    {
+      "id": "axa3363",
+      "datei": "fotos-galerie/_AXA3363.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Zwei Personen stehen eng beieinander auf einem Weg am Strand und halten eine Gitarre vor sich.",
+      "reihenfolge": 30,
+      "bild": "assets/medien/fotos-galerie/axa3363.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "axa4269",
+      "datei": "fotos-galerie/_AXA4269.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker mit E-Gitarre blickt über die Schulter in die Kamera. Vor ihm liegen Effektgeräte.",
+      "reihenfolge": 40,
+      "bild": "assets/medien/fotos-galerie/axa4269.jpg",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "axa4329",
+      "datei": "fotos-galerie/_AXA4329.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker sitzt zwischen Verstärker und Tasteninstrument vor einem türkisfarbenen Wagen.",
+      "reihenfolge": 50,
+      "bild": "assets/medien/fotos-galerie/axa4329.jpg",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "axa4354",
+      "datei": "fotos-galerie/_AXA4354.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker beugt sich über ein Tasteninstrument. Eine helle E-Gitarre liegt quer auf seinem Schoß.",
+      "reihenfolge": 60,
+      "bild": "assets/medien/fotos-galerie/axa4354.jpg",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "axa4372",
+      "datei": "fotos-galerie/_AXA4372.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker greift an die Geräte neben seiner hellen E-Gitarre.",
+      "reihenfolge": 70,
+      "bild": "assets/medien/fotos-galerie/axa4372.jpg",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "axa4491",
+      "datei": "fotos-galerie/_AXA4491.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Musiker sitzt mit einer E-Gitarre vor einem türkisfarbenen Wagen und spielt auf einem kleinen Tasteninstrument.",
+      "reihenfolge": 80,
+      "bild": "assets/medien/fotos-galerie/axa4491.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "axa4581",
+      "datei": "fotos-galerie/_AXA4581.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Eine Person mit lockigem Haar sitzt mit angewinkelten Beinen im hohen Gras.",
+      "reihenfolge": 90,
+      "bild": "assets/medien/fotos-galerie/axa4581.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "axa4613",
+      "datei": "fotos-galerie/_AXA4613.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Eine Person in Jeans und rotem Pullunder klettert neben einer Wiese über ein Metallgeländer.",
+      "reihenfolge": 100,
+      "bild": "assets/medien/fotos-galerie/axa4613.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "axa4792",
+      "datei": "fotos-galerie/_AXA4792.jpg",
+      "titel": "Bild",
+      "unterschrift": "",
+      "alt": "Ein Mann im schwarzen T-Shirt steht vor einer orange beleuchteten Wand.",
+      "reihenfolge": 110,
+      "bild": "assets/medien/fotos-galerie/axa4792.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "ampel-cirk-hdr",
+      "datei": "fotos-galerie/AMPEL_CIRK_HDR.jpg",
+      "titel": "Bild Ampel",
+      "unterschrift": "",
+      "alt": "Nachts leuchtet ein rotes Signal über der geschlossenen Schranke eines Bahnübergangs.",
+      "reihenfolge": 120,
+      "bild": "assets/medien/fotos-galerie/ampel-cirk-hdr.jpg",
+      "width": 1152,
+      "height": 2048
+    },
+    {
+      "id": "eljay-foto-copy",
+      "datei": "fotos-galerie/eljay_foto copy.pdf",
+      "titel": "Eljay Portraits mit Logo",
+      "unterschrift": "@_eljay_music_",
+      "alt": "Zwei Menschen sitzen auf Steinen am Wasser. Rechts neben ihnen steht der farbige Schriftzug ELJAY.",
+      "reihenfolge": 130,
+      "bild": "assets/medien/fotos-galerie/eljay-foto-copy.jpg",
+      "width": 1707,
+      "height": 2560
+    }
+  ],
+  "grafik": [
+    {
+      "id": "logo1",
+      "datei": "grafik/logo1.pdf",
+      "titel": "Eljay Logo 1",
+      "unterschrift": "",
+      "alt": "Schwarzer ELJAY-Schriftzug mit einem Gitarrenhals über den Buchstaben.",
+      "reihenfolge": 10,
+      "bild": "assets/medien/grafik/logo1.webp",
+      "width": 2560,
+      "height": 2560
+    },
+    {
+      "id": "logo3",
+      "datei": "grafik/logo3.pdf",
+      "titel": "Eljay Logo 2",
+      "unterschrift": "@_eljay_music_",
+      "alt": "Handgezeichneter ELJAY-Schriftzug mit grünen und violetten Buchstaben und einem stilisierten Auge.",
+      "reihenfolge": 20,
+      "bild": "assets/medien/grafik/logo3.webp",
+      "width": 2560,
+      "height": 2560
+    },
+    {
+      "id": "plakat",
+      "datei": "grafik/Plakat.png",
+      "titel": "Fiktive Zigarettenmarke als Testwerbung 1",
+      "unterschrift": "",
+      "alt": "Plakat mit dem seitlichen Porträt einer rauchenden Person, einer Zigarettenschachtel und einem Warnhinweis am unteren Rand.",
+      "reihenfolge": 30,
+      "bild": "assets/medien/grafik/plakat.jpg",
+      "width": 1707,
+      "height": 2560
+    },
+    {
+      "id": "tafel-echt",
+      "datei": "grafik/Tafel_Echt.png",
+      "titel": "Fiktive Zigarettenmarke als Testwerbung 1",
+      "unterschrift": "",
+      "alt": "Eine schwarz-weiße Anzeige mit gezeichneten Zigarettenschachteln hängt über einem verzierten Hauseingang.",
+      "reihenfolge": 40,
+      "bild": "assets/medien/grafik/tafel-echt.webp",
+      "width": 2560,
+      "height": 1707
+    },
+    {
+      "id": "tafel-mit-warnung",
+      "datei": "grafik/TAFEL_mit_warnung.png",
+      "titel": "Fiktive Zigarettenmarke als Testwerbung 2",
+      "unterschrift": "",
+      "alt": "Schwarz-weiße Anzeigenillustration mit drei Zigarettenschachteln, Sternen und einem Warnhinweis.",
+      "reihenfolge": 50,
+      "bild": "assets/medien/grafik/tafel-mit-warnung.jpg",
+      "width": 1920,
+      "height": 1080
+    },
+    {
+      "id": "versionfett",
+      "datei": "grafik/VERSIONFETT.png",
+      "titel": "Fiktive Zigarettenmarke als Testwerbung 3",
+      "unterschrift": "",
+      "alt": "Plakat mit einer Person vor Bäumen, einer gezeichneten Schachtel und dem Schriftzug „Fackeln der Freiheit“.",
+      "reihenfolge": 60,
+      "bild": "assets/medien/grafik/versionfett.jpg",
+      "width": 2548,
+      "height": 2560
+    }
+  ]
+}

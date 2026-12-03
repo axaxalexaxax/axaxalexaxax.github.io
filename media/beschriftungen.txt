@@ -19,7 +19,7 @@ Unterschrift = @prophecy_playground
 
 [videos/gsr_session_2.mp4]
 Reihenfolge = 20
-Titel = Elway + Grimm Tesla - Gestaltungsspielraum Session (2026)
+Titel = Eljay + Grimm Tesla - Gestaltungsspielraum Session (2026)
 Unterschrift = @_eljay_music @timgressler
 
 [videos/halbfinal.MOV]

@@ -1,0 +1,17 @@
+---
+import { teile } from "../lib/medien";
+interface Props { text: string; class?: string }
+const { text, class: klasse = "" } = Astro.props;
+---
+
+{text && (
+  <p class:list={["text-sm text-muted", klasse]}>
+    {teile(text).map((t) =>
+      t.href ? (
+        <a href={t.href} class="link hover:text-ink" target="_blank" rel="noopener noreferrer">{t.text}</a>
+      ) : (
+        t.text
+      ),
+    )}
+  </p>
+)}
