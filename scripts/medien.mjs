@@ -96,10 +96,30 @@ function titelAusDatei(datei) {
 
 // ---------- Hilfen ----------
 
+// Merkt sich Größe und Änderungszeit jedes Originals. So wird auch eine ersetzte
+// Datei erkannt, die (wie beim Kopieren unter Windows) ein älteres Datum hat.
+const MERKZETTEL = path.join(MEDIA, ".cache", "verarbeitet.json");
+const merkzettel = existsSync(MERKZETTEL) ? JSON.parse(await fs.readFile(MERKZETTEL, "utf8")) : {};
+const geprueft = new Map();
+
 async function istAktuell(quelle, ziel) {
+  const q = await fs.stat(quelle);
+  const kennung = `${q.size}-${Math.round(q.mtimeMs)}`;
+  const schluessel = path.relative(ROOT, ziel).split(path.sep).join("/");
+  geprueft.set(schluessel, { ziel, kennung });
   if (ALLE || !existsSync(ziel)) return false;
-  const [q, z] = await Promise.all([fs.stat(quelle), fs.stat(ziel)]);
-  return z.mtimeMs >= q.mtimeMs;
+  if (schluessel in merkzettel) return merkzettel[schluessel] === kennung;
+  // Ältere Ausgaben ohne Eintrag: wie bisher nach Datum entscheiden.
+  return (await fs.stat(ziel)).mtimeMs >= q.mtimeMs;
+}
+
+async function merkzettelSpeichern() {
+  const neu = {};
+  for (const [schluessel, { ziel, kennung }] of geprueft) {
+    if (existsSync(ziel)) neu[schluessel] = kennung;
+  }
+  await fs.mkdir(path.dirname(MERKZETTEL), { recursive: true });
+  await fs.writeFile(MERKZETTEL, JSON.stringify(neu, null, 2), "utf8");
 }
 
 async function probe(datei) {
@@ -375,6 +395,7 @@ async function main() {
 
   await fs.mkdir(path.dirname(KATALOG), { recursive: true });
   await fs.writeFile(KATALOG, JSON.stringify(katalog, null, 2) + "\n", "utf8");
+  await merkzettelSpeichern();
   console.log("Fertig. Katalog: src/data/medien.json");
 }
 

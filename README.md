@@ -3,6 +3,9 @@
 Astro + Tailwind CSS, Videos als HLS (ffmpeg + hls.js), Fotogalerie mit PhotoSwipe.
 Gehostet auf GitHub Pages, ohne eigenen Server.
 
+> 🦎 **Neue Bilder, Videos, Musik oder Texte einfügen?**
+> Die Schritt-für-Schritt-Anleitung steht in **[ANLEITUNG.md](ANLEITUNG.md)**.
+
 ## Einmalig einrichten
 
 ```powershell
