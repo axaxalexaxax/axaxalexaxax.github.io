@@ -30,9 +30,14 @@ const laufband = ["Film", "Audio", "Fotografie", "Grafik"];
       <h1 class="text-[clamp(2rem,min(9.5vw,14svh),6.5rem)] leading-[0.95] font-medium tracking-[-0.035em]">
         <span class="hero-zeile">{profil.name}</span>
       </h1>
-      <p class="mt-5 text-base text-muted sm:text-lg">
-        <span class="hero-zeile">{laufband.join(" · ")}</span>
-      </p>
+      <nav aria-label="Direkt zu den Arbeiten" class="hero-zeile mt-5 text-base text-muted sm:text-lg">
+        {laufband.map((wort, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">{" · "}</span>}
+            <a href={`#${wort.toLowerCase()}`} class="py-2 underline-offset-4 hover:text-ink hover:underline focus-visible:underline">{wort}</a>
+          </>
+        ))}
+      </nav>
     </div>
 
     <!-- Eigener Platz im Layout, auch wenn die Zeile darüber umbricht. -->
@@ -42,12 +47,12 @@ const laufband = ["Film", "Audio", "Fotografie", "Grafik"];
     </a>
   </section>
 
-  <!-- Die Rubriken bleiben beim Scrollen vollständig lesbar. -->
-  <nav aria-label="Arbeitsbereiche" class="border-y border-line py-6 sm:py-8">
+  <!-- Ohne Animation lässt sich die Zeile auch von Hand horizontal scrollen. -->
+  <nav aria-label="Arbeitsbereiche" class="rubriken border-y border-line py-6 sm:py-8">
     <div data-laufband>
       {laufband.map((wort, i) => (
         <>
-          {i > 0 && <Logo class:list={["h-[0.6em] w-auto", i === 2 && "hidden md:block"]} aria-hidden="true" />}
+          {i > 0 && <Logo class="h-[0.6em] w-auto shrink-0" aria-hidden="true" />}
           <a href={`#${wort.toLowerCase()}`} class="hover:underline underline-offset-4">{wort}</a>
         </>
       ))}

@@ -11,7 +11,7 @@ export function setzeScrollFort() {
 const wenigBewegung = matchMedia("(prefers-reduced-motion: reduce)");
 const kopf = document.getElementById("kopf");
 const hero = document.querySelector<HTMLElement>("[data-hero]");
-const laufband = document.querySelector<HTMLElement>("[data-laufband]");
+const rubriken = document.querySelector<HTMLElement>(".rubriken");
 const parallax = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
 
 // Erst beim Annähern animieren. Ohne JavaScript sind alle Inhalte sofort lesbar.
@@ -38,13 +38,15 @@ function aktualisieren() {
   hero.style.setProperty("--p", fortschritt.toFixed(4));
   kopf?.toggleAttribute("data-logo", fortschritt > 0.55);
 
-  // Nur innerhalb des freien Seitenrands verschieben. Alle Rubriken bleiben sichtbar.
-  if (laufband) {
-    const r = laufband.getBoundingClientRect();
-    if (r.bottom > 0 && r.top < innerHeight) {
-      const position = (innerHeight - r.top) / (innerHeight + r.height);
-      laufband.style.setProperty("--x", `${(0.5 - position) * 4}vw`);
-    }
+  // Erst bewegen, wenn die ganze Zeile sichtbar ist. Vor der Kopfzeile
+  // anhalten, damit „Film“ und „Grafik“ an den Enden Zeit zum Lesen haben.
+  if (rubriken && !rubriken.querySelector(":focus-visible")) {
+    const r = rubriken.getBoundingClientRect();
+    const oben = kopf?.offsetHeight ?? 0;
+    const strecke = Math.max(1, innerHeight - oben - r.height);
+    const sichtbar = (innerHeight - r.bottom) / strecke;
+    const anteil = Math.min(1, Math.max(0, (sichtbar - 0.1) / 0.8));
+    rubriken.scrollLeft = anteil * (rubriken.scrollWidth - rubriken.clientWidth);
   }
 
   for (const el of parallax) {
@@ -65,4 +67,13 @@ function planen() {
 window.addEventListener("scroll", planen, { passive: true });
 window.addEventListener("resize", planen);
 wenigBewegung.addEventListener("change", planen);
+if (rubriken) {
+  document.fonts.ready.then(planen);
+  // Der Browser scrollt teilweise sichtbare Links beim Tabben nicht immer ganz ins Bild.
+  rubriken.addEventListener("focusin", ({ target }) => {
+    if (target instanceof HTMLAnchorElement && target.matches(":focus-visible")) {
+      target.scrollIntoView({ block: "nearest", inline: "nearest", behavior: "instant" });
+    }
+  });
+}
 aktualisieren();
