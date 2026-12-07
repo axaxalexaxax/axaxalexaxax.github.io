@@ -24,9 +24,10 @@ export interface MitBild extends Werk {
 }
 
 function mitBild(liste: Werk[] = []): MitBild[] {
-  return liste.flatMap((werk) => {
+  return liste.map((werk) => {
     const modul = bilder[`../${werk.bild}`];
-    return modul ? [{ ...werk, image: modul.default }] : [];
+    if (!modul) throw new Error(`Vorschaubild fehlt für ${werk.datei}: ${werk.bild}`);
+    return { ...werk, image: modul.default };
   });
 }
 
@@ -39,12 +40,11 @@ export interface Hoerprobe {
   wellenform: number[];
 }
 
-const k = katalog as unknown as Record<string, Werk[]>;
-export const hoerproben = ((katalog as unknown as Record<string, Hoerprobe[]>)["audio"] ?? []);
-export const filme = mitBild(k["videos"]);
-export const fotosAuswahl = mitBild(k["fotos-display"]);
-export const fotosGalerie = mitBild(k["fotos-galerie"]);
-export const grafiken = mitBild(k["grafik"]);
+export const hoerproben: Hoerprobe[] = katalog.audio;
+export const filme = mitBild(katalog.videos);
+export const fotosAuswahl = mitBild(katalog["fotos-display"]);
+export const fotosGalerie = mitBild(katalog["fotos-galerie"]);
+export const grafiken = mitBild(katalog.grafik);
 
 // Unterschriften: Links und @Namen (Instagram) werden anklickbar.
 export type Teil = { text: string; href?: string };

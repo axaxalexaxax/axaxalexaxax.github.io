@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import Musik from "../components/Musik.astro";
 import Logo from "../assets/logo.svg";
 import { profil } from "../data/profil";
 
@@ -29,7 +30,6 @@ const jahr = new Date().getFullYear();
 <html lang="de">
   <head>
     <meta charset="utf-8" />
-    <script is:inline>document.documentElement.classList.add("js");</script>
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <title>{titel}</title>
@@ -64,59 +64,64 @@ const jahr = new Date().getFullYear();
           </ul>
         </nav>
 
-        <button
-          id="menue-knopf"
-          type="button"
-          class="-mr-2 flex h-10 items-center gap-2 px-2 text-sm md:hidden"
-          aria-expanded="false"
-          aria-controls="menue"
-        >
-          <span>Menü</span>
-          <span class="relative block h-3 w-4" aria-hidden="true">
-            <span class="absolute top-0 left-0 h-px w-4 bg-ink transition-transform"></span>
-            <span class="absolute bottom-0 left-0 h-px w-4 bg-ink transition-transform"></span>
-          </span>
-        </button>
+        <details id="mobilmenue" class="md:hidden">
+          <summary class="-mr-2 flex min-h-11 cursor-pointer list-none items-center gap-2 px-2 text-sm">
+            Menü
+            <span class="relative block h-3 w-4" aria-hidden="true">
+              <span class="absolute top-0 left-0 h-px w-4 bg-ink transition-transform"></span>
+              <span class="absolute bottom-0 left-0 h-px w-4 bg-ink transition-transform"></span>
+            </span>
+          </summary>
+          <nav aria-label="Mobile Navigation" class="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain border-y border-line bg-paper">
+            <ul class="wrap flex flex-col py-3">
+              {nav.map((n) => (
+                <li><a href={n.href} class="block py-3 text-2xl tracking-tight">{n.text}</a></li>
+              ))}
+            </ul>
+          </nav>
+        </details>
       </div>
-
-      <nav id="menue" aria-label="Mobile Navigation" class="hidden border-t border-line bg-paper md:hidden">
-        <ul class="wrap flex flex-col py-3">
-          {nav.map((n) => (
-            <li><a href={n.href} class="block py-3 text-2xl tracking-tight">{n.text}</a></li>
-          ))}
-        </ul>
-      </nav>
     </header>
 
-    <main id="inhalt">
+    <main id="inhalt" tabindex="-1">
       <slot />
     </main>
+
+    <Musik />
 
     <footer class="border-t border-line">
       <div class="wrap flex flex-col gap-3 py-8 text-sm text-muted sm:flex-row sm:items-center sm:justify-between">
         <p>© {jahr} {profil.name} · {profil.ort}</p>
-        <a href="/impressum/" class="link">Impressum</a>
+        <nav aria-label="Rechtliches" class="flex flex-wrap gap-x-5 gap-y-3">
+          <a href="/impressum/" class="link">Impressum</a>
+          <a href="/impressum/#datenschutz" class="link">Datenschutz</a>
+          <a href="/impressum/#urheberrecht" class="link">Urheberrecht</a>
+        </nav>
       </div>
     </footer>
 
     <script>
       import "../scripts/scroll";
 
-      const knopf = document.getElementById("menue-knopf")!;
-      const menue = document.getElementById("menue")!;
+      const menue = document.querySelector<HTMLDetailsElement>("#mobilmenue")!;
+      const knopf = menue.querySelector("summary")!;
 
-      const schliessen = () => {
-        menue.classList.add("hidden");
-        knopf.setAttribute("aria-expanded", "false");
-      };
-      knopf.addEventListener("click", () => {
-        const offen = menue.classList.toggle("hidden") === false;
-        knopf.setAttribute("aria-expanded", String(offen));
+      document.addEventListener("click", (event) => {
+        if (!menue.open || !(event.target instanceof Element)) return;
+        if (!menue.contains(event.target) || event.target.closest("a")) menue.open = false;
       });
-      menue.addEventListener("click", (e) => {
-        if ((e.target as HTMLElement).closest("a")) schliessen();
+      document.addEventListener("keydown", (event) => {
+        if (menue.open && event.key === "Escape") {
+          menue.open = false;
+          knopf.focus();
+        }
       });
-      addEventListener("keydown", (e) => e.key === "Escape" && schliessen());
+      menue.addEventListener("focusout", (event) => {
+        if (event.relatedTarget instanceof Node && !menue.contains(event.relatedTarget)) menue.open = false;
+      });
+      matchMedia("(min-width: 48rem)").addEventListener("change", () => {
+        menue.open = false;
+      });
     </script>
   </body>
 </html>

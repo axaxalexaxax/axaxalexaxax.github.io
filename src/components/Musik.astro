@@ -1,0 +1,40 @@
+---
+// Der Schalter erscheint, sobald ein eigener Track im Projekt liegt.
+const tracks = import.meta.glob<string>("../assets/hintergrund.{mp3,m4a}", {
+  eager: true,
+  query: "?url",
+  import: "default",
+});
+const quelle = tracks["../assets/hintergrund.mp3"] ?? tracks["../assets/hintergrund.m4a"];
+---
+
+{quelle && (
+  <div class="musik fixed z-30 flex flex-col items-end gap-2">
+    <p role="status" data-musik-status class="max-w-56 rounded-lg bg-white p-3 text-sm shadow-md empty:hidden"></p>
+    <button type="button" data-musik={quelle} aria-pressed="false" aria-label="Hintergrundmusik"
+      class="flex min-h-12 items-center gap-2 rounded-full border border-black/20 bg-white px-4 text-sm font-medium text-black shadow-md transition-transform hover:scale-105">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 9h4l5-4v14l-5-4H3Z" />
+        <path data-ton-an d="M16 9a5 5 0 0 1 0 6M19 6a9 9 0 0 1 0 12" />
+        <path data-ton-aus d="m16 10 5 5m0-5-5 5" />
+      </svg>
+      <span aria-hidden="true">Musik <span data-musik-zustand>aus</span></span>
+    </button>
+  </div>
+)}
+
+<style>
+  .musik {
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  [aria-pressed="false"] [data-ton-an],
+  [aria-pressed="true"] [data-ton-aus] {
+    display: none;
+  }
+</style>
+
+<script>
+  import "../scripts/audio";
+</script>

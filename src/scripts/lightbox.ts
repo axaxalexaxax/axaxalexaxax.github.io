@@ -4,12 +4,29 @@ import "photoswipe/style.css";
 import { pausiereScroll, setzeScrollFort } from "./scroll";
 
 const galerien = document.querySelectorAll<HTMLElement>("[data-galerie]");
+let wirdGeoeffnet = false;
+
+// Fällt eine Bildvariante aus, die direkte WebP-Datei einmal als Ersatz laden.
+function ersatzbild(bild: HTMLImageElement) {
+  const link = bild.closest<HTMLAnchorElement>("a[data-pswp-width]");
+  if (!link || bild.currentSrc === link.href) return;
+  bild.closest("picture")?.querySelectorAll("source").forEach((quelle) => quelle.remove());
+  bild.removeAttribute("srcset");
+  bild.src = link.href;
+}
 
 galerien.forEach((galerie) => {
+  galerie.querySelectorAll("img").forEach((bild) => {
+    if (bild.complete && !bild.naturalWidth) ersatzbild(bild);
+    else bild.addEventListener("error", () => ersatzbild(bild), { once: true });
+  });
+
   galerie.addEventListener("click", async (ereignis) => {
     const link = (ereignis.target as HTMLElement).closest<HTMLAnchorElement>("a[data-pswp-width]");
-    if (!link || ereignis.metaKey || ereignis.ctrlKey) return;
+    if (!link || ereignis.metaKey || ereignis.ctrlKey || ereignis.shiftKey || ereignis.altKey) return;
     ereignis.preventDefault();
+    if (wirdGeoeffnet || document.querySelector(".pswp")) return;
+    wirdGeoeffnet = true;
 
     const links = [...galerie.querySelectorAll<HTMLAnchorElement>("a[data-pswp-width]")];
     let PhotoSwipe: typeof import("photoswipe").default;
@@ -20,7 +37,10 @@ galerien.forEach((galerie) => {
       console.warn("PhotoSwipe konnte nicht geladen werden", fehler);
       location.href = link.href;
       return;
+    } finally {
+      wirdGeoeffnet = false;
     }
+    if (document.querySelector("dialog[open]")) return;
 
     const pswp = new PhotoSwipe({
       dataSource: links.map((a) => ({
@@ -35,7 +55,7 @@ galerien.forEach((galerie) => {
       })),
       index: links.indexOf(link),
       bgOpacity: 0.96,
-      showHideAnimationType: "zoom",
+      showHideAnimationType: matchMedia("(prefers-reduced-motion: reduce)").matches ? "none" : "zoom",
       paddingFn: (viewport) => (viewport.x < 640 ? { top: 16, bottom: 56, left: 0, right: 0 } : { top: 40, bottom: 72, left: 64, right: 64 }),
       closeTitle: "Schließen",
       zoomTitle: "Zoomen",
@@ -52,6 +72,7 @@ galerien.forEach((galerie) => {
         isButton: false,
         appendTo: "root",
         onInit: (el) => {
+          el.setAttribute("aria-live", "polite");
           const aktualisieren = () => {
             el.textContent = String(pswp.currSlide?.data.beschriftung ?? "");
           };

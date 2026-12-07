@@ -1,0 +1,90 @@
+---
+import { Picture, getImage } from "astro:assets";
+import { dauer, type MitBild } from "../lib/medien";
+import Unterschrift from "./Unterschrift.astro";
+
+interface Props {
+  film: MitBild;
+  gross?: boolean;
+}
+
+const { film, gross = false } = Astro.props;
+const poster = await getImage({
+  src: film.image,
+  width: Math.min(1280, film.image.width),
+  format: "webp",
+  quality: 70,
+});
+---
+
+<li
+  class:list={[gross && "sm:col-span-2"]}
+  data-film
+  data-hls={`/${film.hls}`}
+  data-poster={poster.src}
+  data-titel={film.titel}
+  data-hochkant={film.height > film.width || undefined}
+>
+  <button type="button" class="group block w-full text-left" aria-haspopup="dialog" aria-controls="kino" aria-label={`${film.titel} abspielen`}>
+    <span
+      class:list={[
+        "reveal-bild relative block isolate overflow-hidden bg-ink",
+        gross ? "aspect-video sm:aspect-[21/9]" : "aspect-video",
+      ]}
+      data-vorschau
+    >
+      {film.height > film.width ? (
+        <>
+          {/* Hochformat: ganzes Bild in der Mitte, unscharfer Hintergrund füllt den Rahmen */}
+          <Picture
+            src={film.image}
+            alt=""
+            formats={["webp"]}
+            widths={[96]}
+            sizes="96px"
+            quality={50}
+            loading={gross ? "eager" : "lazy"}
+            class="absolute inset-0 h-full w-full scale-125 object-cover opacity-70 blur-2xl"
+          />
+          <Picture
+            src={film.image}
+            alt=""
+            formats={["avif"]}
+            fallbackFormat="webp"
+            widths={[240, 400, 640, 900].filter((b) => b <= film.image.width)}
+            sizes={gross ? "(min-width: 1400px) 330px, 32vw" : "(min-width: 640px) 18vw, 32vw"}
+            quality={70}
+            loading={gross ? "eager" : "lazy"}
+            class="relative mx-auto h-full w-auto object-contain transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          />
+        </>
+      ) : (
+        <Picture
+          src={film.image}
+          alt=""
+          formats={["avif"]}
+          fallbackFormat="webp"
+          widths={[480, 800, 1280, 1920].filter((b) => b <= film.image.width)}
+          sizes={gross ? "(min-width: 1400px) 1320px, 100vw" : "(min-width: 1400px) 650px, (min-width: 640px) 50vw, 100vw"}
+          quality={70}
+          loading={gross ? "eager" : "lazy"}
+          class="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      )}
+      <span class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent"></span>
+      <span class="absolute z-10 bottom-4 left-4 flex items-center gap-3 text-sm text-white">
+        <span class="grid size-11 place-items-center rounded-full bg-white text-black shadow-sm transition-transform duration-200 group-hover:scale-105">
+          <svg viewBox="0 0 24 24" class="ml-0.5 size-4" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
+        </span>
+        {film.dauer ? <span class="tabular-nums">{dauer(film.dauer)}</span> : null}
+      </span>
+      {film.height > film.width && (
+        <span class="absolute z-10 top-4 right-4 rounded-full bg-black/40 px-2.5 py-1 text-xs text-white backdrop-blur">Hochformat</span>
+      )}
+    </span>
+  </button>
+  <div class="reveal mt-4">
+    <h3 class="text-lg leading-snug font-medium tracking-tight">{film.titel}</h3>
+    <div data-unterschrift-html><Unterschrift text={film.unterschrift} class="mt-1" /></div>
+  </div>
+</li>

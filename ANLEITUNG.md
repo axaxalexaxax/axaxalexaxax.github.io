@@ -99,6 +99,8 @@ Zum Beenden im Terminal **Strg + C** drücken.
 
 ### Schritt 6: Ins Internet hochladen
 
+Auf dem Branch `astro-entwicklung` überträgst du deine Änderungen mit den Befehlen unten. Öffne danach auf GitHub einen Pull Request nach `main`. Nach dem Zusammenführen veröffentlicht GitHub Pages die Seite.
+
 Drei Befehle, einer nach dem anderen:
 
 ```powershell
@@ -110,7 +112,7 @@ git commit -m "Neues Foto Sonnenuntergang"
 ```
 
 ```powershell
-git push
+git push -u origin astro-entwicklung
 ```
 
 > 💡 Zwischen die Anführungszeichen schreibst du kurz, was du gemacht hast.
@@ -204,10 +206,21 @@ Das sind Notizen. Die Seite ignoriert sie.
 
 ### 🗑️ Etwas von der Seite entfernen
 1. Die Datei aus dem `media`-Ordner löschen.
-2. `npm run medien`. Die Seite räumt dann von selbst auf.
-3. Hochladen.
+2. Führe `npm run medien` aus und prüfe die Hinweise zu fehlenden Originalen. Der normale Import behält vorhandene Werke bei.
+3. Wenn alle übrigen Originale vorhanden sind, führe `npm run medien -- --aufraeumen` aus. Dieser Befehl entfernt die aufbereiteten Werke **aller** fehlenden Originale.
+4. Hochladen.
 
 Den Zettel in `beschriftungen.txt` darfst du danach auch löschen. Er stört aber nicht.
+
+### Beats und Hintergrundmusik
+
+Für Hörproben legst du eigene Beats in `media/audio/` und importierst sie wie Fotos. Der erste Beat ersetzt automatisch den Platzhalter. Bei der Wiedergabe pausiert die Hintergrundmusik.
+
+Für die Hintergrundmusik legst du **eine** webfertige Datei als `src/assets/hintergrund.mp3` oder `src/assets/hintergrund.m4a` ab. Bei zwei Dateien wird die MP3 verwendet. Diese Datei wird direkt veröffentlicht. Starte die Vorschau bei Bedarf neu. Der Schalter unten rechts erscheint automatisch. Die Musik beginnt erst nach einem Klick, läuft in Schleife und pausiert während eines Films. Entferne die Datei, um den Schalter auszublenden.
+
+### Filmübersicht
+
+Die ersten drei Filme nach Reihenfolge sind sofort sichtbar. Die übrigen stehen im aufklappbaren Archiv. Mit `npm run medien -- --poster grocery_store_3.mp4` kannst du gezielt das Standbild für diesen Film neu erzeugen. Ersetze den Dateinamen durch den deines Films.
 
 ### ⭐ Ein Foto groß zeigen statt nur in der Galerie
 Lege eine **Kopie** des Fotos zusätzlich in `media/fotos-display/`.
@@ -284,7 +297,7 @@ Nur `media/beschriftungen.txt` wird mit hochgeladen.
 5. npm run dev  → anschauen auf http://localhost:4321
 6. git add -A
    git commit -m "Was ich gemacht habe"
-   git push
+   git push -u origin astro-entwicklung
 ```
 
 Fertig! 🦎✨

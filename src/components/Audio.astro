@@ -1,5 +1,5 @@
 ---
-// Audio Work: Hörproben mit Wellenform, Play-Knopf und Text darunter.
+// Hörproben mit Wellenform, Play-Knopf und Text darunter.
 import { hoerproben, dauer } from "../lib/medien";
 import Unterschrift from "./Unterschrift.astro";
 
@@ -16,14 +16,18 @@ function balken(werte: number[]) {
 }
 ---
 
-{hoerproben.length > 0 && (
-  <section id="audio" class="scroll-mt-20 border-t border-line py-20 sm:py-32" aria-labelledby="audio-titel">
-    <div class="wrap">
-      <header class="mb-12 flex items-end justify-between gap-6 sm:mb-20">
-        <h2 id="audio-titel" data-woerter class="text-5xl font-medium tracking-tight sm:text-8xl">Audio</h2>
-        <p class="reveal text-sm text-muted">{hoerproben.length} {hoerproben.length === 1 ? " Hörprobe" : " Hörproben"}</p>
-      </header>
+<section id="audio" class="border-t border-line py-20 sm:py-32" aria-labelledby="audio-titel">
+  <div class="wrap">
+    <header class="mb-12 flex items-end justify-between gap-6 sm:mb-20">
+      <h2 id="audio-titel" data-woerter class="text-5xl font-medium tracking-tight sm:text-8xl">Audio</h2>
+      {hoerproben.length > 0 && (
+        <p class="reveal text-sm text-muted">{hoerproben.length} {hoerproben.length === 1 ? "Hörprobe" : "Hörproben"}</p>
+      )}
+    </header>
 
+    {hoerproben.length === 0 ? (
+      <p class="text-xl text-muted sm:text-2xl">Hier findest du bald eine Auswahl meiner Beats.</p>
+    ) : (
       <ul class="divide-y divide-line border-y border-line">
         {hoerproben.map((probe) => {
           const breite = probe.wellenform.length * 5 - 2;
@@ -39,7 +43,7 @@ function balken(werte: number[]) {
               <button
                 type="button"
                 data-abspielen
-                class="group grid size-14 place-items-center rounded-full bg-ink text-paper transition-[background-color,transform] duration-300 hover:scale-105 hover:bg-axo hover:text-ink sm:size-16"
+                class="group grid size-14 place-items-center rounded-full border border-black/25 bg-white text-black shadow-sm transition-transform duration-200 hover:scale-105 sm:size-16"
                 aria-label={`${probe.titel} abspielen`}
               >
                 <svg data-symbol="play" viewBox="0 0 24 24" class="ml-0.5 size-5" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" /></svg>
@@ -63,7 +67,7 @@ function balken(werte: number[]) {
                   aria-valuemax={probe.dauer}
                   aria-valuenow="0"
                   aria-valuetext={`0:00 von ${dauer(probe.dauer)}`}
-                  class="group/welle relative h-16 cursor-pointer touch-none select-none sm:h-20"
+                  class="group/welle relative h-16 cursor-pointer touch-pan-y select-none sm:h-20"
                 >
                   <svg viewBox={`0 0 ${breite} 100`} preserveAspectRatio="none" class="absolute inset-0 h-full w-full fill-line transition-colors group-hover/welle:fill-[#d9d6d2]" aria-hidden="true" set:html={svg} />
                   <svg
@@ -75,18 +79,17 @@ function balken(werte: number[]) {
                     aria-hidden="true"
                     set:html={svg}
                   />
-                  <span data-zeiger class="pointer-events-none absolute inset-y-0 left-0 w-px bg-axo opacity-0 transition-opacity group-hover/welle:opacity-100"></span>
+                  <span data-zeiger class="pointer-events-none absolute inset-y-0 left-0 w-px bg-ink opacity-0 transition-opacity group-hover/welle:opacity-100"></span>
                 </div>
-                <Unterschrift text={probe.unterschrift} class="mt-4 max-w-2xl whitespace-pre-line" />
+                <p data-audio-status role="status" class="text-sm empty:hidden"></p>
+                {probe.unterschrift !== probe.titel && (
+                  <Unterschrift text={probe.unterschrift} class="mt-4 max-w-2xl whitespace-pre-line" />
+                )}
               </div>
             </li>
           );
         })}
       </ul>
-    </div>
-  </section>
-)}
-
-<script>
-  import "../scripts/audio";
-</script>
+    )}
+  </div>
+</section>

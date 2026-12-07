@@ -37,19 +37,20 @@ function audioFuer(s: Spieler) {
   const a = new Audio();
   a.preload = "metadata";
   a.src = sparModus ? s.zeile.dataset.niedrig! : s.zeile.dataset.hoch!;
-  let frame = 0;
-  const schleife = () => {
-    anzeigen(s);
-    frame = requestAnimationFrame(schleife);
-  };
+  a.addEventListener("timeupdate", () => anzeigen(s));
+  a.addEventListener("error", () => {
+    s.zeile.querySelector("[data-audio-status]")!.textContent = "Hörprobe nicht verfügbar. Bitte erneut versuchen.";
+    knopf(s, false);
+    musikFortsetzen();
+  });
   a.addEventListener("play", () => {
     alle.forEach((andere) => andere !== s && andere.audio?.pause());
     knopf(s, true);
-    frame = requestAnimationFrame(schleife);
+    musik?.pause();
   });
   a.addEventListener("pause", () => {
     knopf(s, false);
-    cancelAnimationFrame(frame);
+    musikFortsetzen();
     anzeigen(s);
   });
   a.addEventListener("ended", () => {
@@ -58,6 +59,20 @@ function audioFuer(s: Spieler) {
   });
   s.audio = a;
   return a;
+}
+
+async function starten(s: Spieler) {
+  const a = audioFuer(s);
+  const status = s.zeile.querySelector("[data-audio-status]")!;
+  status.textContent = "";
+  if (a.error) a.load();
+  try {
+    await a.play();
+  } catch (fehler) {
+    if (fehler instanceof DOMException && fehler.name === "AbortError") return;
+    status.textContent = "Hörprobe konnte nicht starten. Bitte erneut versuchen.";
+    musikFortsetzen();
+  }
 }
 
 function springe(s: Spieler, sekunden: number) {
@@ -72,7 +87,7 @@ document.querySelectorAll<HTMLElement>("[data-hoerprobe]").forEach((zeile) => {
 
   zeile.querySelector("[data-abspielen]")!.addEventListener("click", () => {
     const a = audioFuer(s);
-    if (a.paused) a.play().catch(() => {});
+    if (a.paused) starten(s);
     else a.pause();
   });
 
@@ -93,10 +108,12 @@ document.querySelectorAll<HTMLElement>("[data-hoerprobe]").forEach((zeile) => {
     zeiger.style.transform = `translateX(${anteil(e) * welle.offsetWidth}px)`;
     if (ziehen) springe(s, anteil(e) * s.dauer);
   });
+  welle.addEventListener("pointercancel", () => { ziehen = false; });
   welle.addEventListener("pointerup", () => {
+    if (!ziehen) return;
     ziehen = false;
     const a = audioFuer(s);
-    if (a.paused) a.play().catch(() => {});
+    if (a.paused) starten(s);
   });
   welle.addEventListener("keydown", (e) => {
     const t = s.audio?.currentTime ?? 0;
@@ -106,9 +123,69 @@ document.querySelectorAll<HTMLElement>("[data-hoerprobe]").forEach((zeile) => {
     else if (e.key === "End") springe(s, s.dauer);
     else if (e.key === " " || e.key === "Enter") {
       const a = audioFuer(s);
-      if (a.paused) a.play().catch(() => {});
+      if (a.paused) starten(s);
       else a.pause();
     } else return;
     e.preventDefault();
   });
+});
+
+// Musik ist eine bewusste Wahl. Während Film oder Hörprobe hat deren Ton Vorrang.
+const schalter = document.querySelector<HTMLButtonElement>("[data-musik]");
+const musik = schalter ? new Audio() : null;
+let musikAktiv = false;
+let filmOffen = false;
+
+function musikAnzeigen() {
+  if (!schalter) return;
+  schalter.setAttribute("aria-pressed", String(musikAktiv));
+  schalter.querySelector("[data-musik-zustand]")!.textContent = musikAktiv ? "an" : "aus";
+}
+
+async function musikFortsetzen() {
+  if (!musik || !musikAktiv || filmOffen || document.hidden) return;
+  if (alle.some(({ audio }) => audio && !audio.paused && !audio.error)) return;
+  try {
+    await musik.play();
+  } catch (fehler) {
+    if (fehler instanceof DOMException && fehler.name === "AbortError") return;
+    musikAktiv = false;
+    musikAnzeigen();
+    document.querySelector("[data-musik-status]")!.textContent = "Musik konnte nicht starten. Bitte erneut versuchen.";
+  }
+}
+
+if (schalter && musik) {
+  musik.loop = true;
+  musik.preload = "none";
+  musik.volume = 0.25;
+  schalter.addEventListener("click", () => {
+    document.querySelector("[data-musik-status]")!.textContent = "";
+    musikAktiv = !musikAktiv;
+    musikAnzeigen();
+    if (!musikAktiv) {
+      musik.pause();
+      return;
+    }
+    if (!musik.hasAttribute("src") || musik.error) musik.src = schalter.dataset.musik!;
+    musikFortsetzen();
+  });
+}
+
+window.addEventListener("portfolio:film-open", () => {
+  filmOffen = true;
+  musik?.pause();
+  alle.forEach(({ audio }) => audio?.pause());
+});
+window.addEventListener("portfolio:film-close", () => {
+  filmOffen = false;
+  musikFortsetzen();
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    musik?.pause();
+    alle.forEach(({ audio }) => audio?.pause());
+  } else {
+    musikFortsetzen();
+  }
 });

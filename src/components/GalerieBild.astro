@@ -9,9 +9,8 @@ interface Props {
   sizes: string;
   class?: string;
   bildClass?: string;
-  eager?: boolean;
 }
-const { werk, sizes, class: klasse = "", bildClass = "", eager = false } = Astro.props;
+const { werk, sizes, class: klasse = "", bildClass = "" } = Astro.props;
 const { image } = werk;
 
 const breiten = [1280, 1920, 2560].filter((b) => b < image.width).concat(image.width);
@@ -35,11 +34,11 @@ const beschriftung = [werk.titel !== "Bild" ? werk.titel : "", werk.unterschrift
     alt={werk.alt}
     formats={["avif"]}
     fallbackFormat="webp"
-    widths={[400, 640, 960, 1280, 1920].filter((b) => b < image.width)}
+    widths={[320, 480, 640, 960, 1280].filter((b) => b < image.width).concat(Math.min(1600, image.width))}
     sizes={sizes}
     quality={72}
-    loading={eager ? "eager" : "lazy"}
+    loading="lazy"
     decoding="async"
-    class:list={["h-full w-full transition-transform duration-700 ease-out group-hover:scale-[1.02]", bildClass]}
+    class:list={["w-full transition-transform duration-300 ease-out group-hover:scale-[1.02]", bildClass]}
   />
 </a>

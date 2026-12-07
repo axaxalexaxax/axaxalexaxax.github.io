@@ -1,122 +1,68 @@
-// Scroll-Erlebnis: weiches Scrollen (Lenis), Einblend-Animationen, Parallax,
-// Laufband und das Logo, das beim Scrollen in den Kopf der Seite wandert.
-import Lenis from "lenis";
-
-const wenigBewegung = matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-// ---------- Weiches Scrollen ----------
-
-let lenis: Lenis | null = null;
-if (!wenigBewegung) {
-  lenis = new Lenis({
-    lerp: 0.1,
-    anchors: { offset: -72 },
-    // Lightbox und Player scrollen selbst.
-    prevent: (el) => el.closest?.(".pswp, dialog") != null,
-  });
-  const schleife = (zeit: number) => {
-    lenis!.raf(zeit);
-    requestAnimationFrame(schleife);
-  };
-  requestAnimationFrame(schleife);
+// Anker, Tastatur und Touch-Scrollen übernimmt der Browser.
+// Während der Großansicht bleibt die darunterliegende Seite an ihrer Position.
+export function pausiereScroll() {
+  document.documentElement.classList.add("scroll-gesperrt");
 }
 
-export const pausiereScroll = () => lenis?.stop();
-export const setzeScrollFort = () => lenis?.start();
+export function setzeScrollFort() {
+  document.documentElement.classList.remove("scroll-gesperrt");
+}
 
-// ---------- Überschriften Wort für Wort ----------
-
-document.querySelectorAll<HTMLElement>("[data-woerter]").forEach((el) => {
-  const woerter = el.textContent!.trim().split(/\s+/);
-  el.setAttribute("aria-label", woerter.join(" "));
-  el.replaceChildren(
-    ...woerter.flatMap((wort, i) => {
-      const huelle = document.createElement("span");
-      huelle.className = "wort";
-      huelle.setAttribute("aria-hidden", "true");
-      const innen = document.createElement("span");
-      innen.textContent = wort;
-      innen.style.transitionDelay = `${i * 70}ms`;
-      huelle.append(innen);
-      return i < woerter.length - 1 ? [huelle, document.createTextNode(" ")] : [huelle];
-    }),
-  );
-});
-
-// ---------- Einblenden beim Hineinscrollen ----------
-// Was gleichzeitig ins Bild kommt, erscheint leicht versetzt nacheinander.
-
-// Komplett weggeschnittene Elemente (.reveal-bild mit clip-path) meldet der Browser
-// nie als sichtbar. Darum wird bei ihnen das umgebende Element beobachtet.
-const ziele = new Map<Element, HTMLElement>();
-const einblenden = new IntersectionObserver(
-  (eintraege) => {
-    let n = 0;
-    for (const e of eintraege) {
-      if (!e.isIntersecting) continue;
-      const el = ziele.get(e.target)!;
-      el.style.setProperty("--verzoegerung", `${Math.min(n++, 5) * 110}ms`);
-      el.classList.add("sichtbar");
-      einblenden.unobserve(e.target);
-    }
-  },
-  { rootMargin: "0px 0px -10% 0px", threshold: 0 },
-);
-document.querySelectorAll<HTMLElement>(".reveal, .reveal-bild, [data-woerter]").forEach((el) => {
-  const beobachtet = el.classList.contains("reveal-bild") ? el.parentElement! : el;
-  ziele.set(beobachtet, el);
-  einblenden.observe(beobachtet);
-});
-
-// ---------- Werte, die direkt vom Scrollen abhängen ----------
-
+const wenigBewegung = matchMedia("(prefers-reduced-motion: reduce)");
 const kopf = document.getElementById("kopf");
 const hero = document.querySelector<HTMLElement>("[data-hero]");
+const laufband = document.querySelector<HTMLElement>("[data-laufband]");
 const parallax = [...document.querySelectorAll<HTMLElement>("[data-parallax]")];
-const laufbaender = [...document.querySelectorAll<HTMLElement>("[data-laufband]")];
+
+// Erst beim Annähern animieren. Ohne JavaScript sind alle Inhalte sofort lesbar.
+if (!wenigBewegung.matches && "IntersectionObserver" in window) {
+  const einblenden = new IntersectionObserver((eintraege, beobachter) => {
+    for (const eintrag of eintraege) {
+      if (!eintrag.isIntersecting) continue;
+      eintrag.target.classList.add("sichtbar");
+      beobachter.unobserve(eintrag.target);
+    }
+  }, { rootMargin: "0px 0px 80px" });
+
+  document.querySelectorAll(".reveal, .reveal-bild, [data-woerter]").forEach((el) => einblenden.observe(el));
+}
+
 let geplant = false;
 
 function aktualisieren() {
   geplant = false;
-  const y = scrollY;
-  const hoehe = innerHeight;
-  kopf?.toggleAttribute("data-gescrollt", y > 8);
+  kopf?.toggleAttribute("data-gescrollt", scrollY > 8);
+  if (!hero || wenigBewegung.matches) return;
 
-  // Start: Logo schrumpft, steigt auf und blendet aus, der Kopf übernimmt das Logo.
-  if (hero) {
-    const p = Math.min(1, Math.max(0, y / (hero.offsetHeight * 0.7)));
-    hero.style.setProperty("--p", p.toFixed(4));
-    kopf?.toggleAttribute("data-logo", p > 0.55);
+  const fortschritt = Math.min(1, Math.max(0, scrollY / (hero.offsetHeight * 0.7)));
+  hero.style.setProperty("--p", fortschritt.toFixed(4));
+  kopf?.toggleAttribute("data-logo", fortschritt > 0.55);
+
+  // Nur innerhalb des freien Seitenrands verschieben. Alle Rubriken bleiben sichtbar.
+  if (laufband) {
+    const r = laufband.getBoundingClientRect();
+    if (r.bottom > 0 && r.top < innerHeight) {
+      const position = (innerHeight - r.top) / (innerHeight + r.height);
+      laufband.style.setProperty("--x", `${(0.5 - position) * 4}vw`);
+    }
   }
-  if (wenigBewegung) return;
 
   for (const el of parallax) {
     const r = el.getBoundingClientRect();
-    if (r.bottom < -200 || r.top > hoehe + 200) continue;
-    const mitte = r.top + r.height / 2 - hoehe / 2;
-    el.style.setProperty("--parallax", `${(-mitte * Number(el.dataset.parallax)).toFixed(1)}px`);
-  }
-
-  for (const band of laufbaender) {
-    const r = band.getBoundingClientRect();
-    if (r.bottom < 0 || r.top > hoehe) continue;
-    // Inhalt steht zweimal hintereinander, daher nahtlos über die halbe Breite wiederholen.
-    const halb = band.scrollWidth / 2;
-    const weg = (y * 0.35) % halb;
-    const x = band.dataset.laufband === "rechts" ? weg - halb : -weg;
-    band.style.setProperty("--x", `${x.toFixed(1)}px`);
+    if (r.bottom < -200 || r.top > innerHeight + 200) continue;
+    const mitte = r.top + r.height / 2 - innerHeight / 2;
+    const versatz = Math.max(-42, Math.min(42, -mitte * Number(el.dataset.parallax)));
+    el.style.setProperty("--parallax", `${versatz.toFixed(1)}px`);
   }
 }
 
-const planen = () => {
-  if (!geplant) {
-    geplant = true;
-    requestAnimationFrame(aktualisieren);
-  }
-};
-addEventListener("scroll", planen, { passive: true });
-addEventListener("resize", planen);
-aktualisieren();
+function planen() {
+  if (geplant) return;
+  geplant = true;
+  requestAnimationFrame(aktualisieren);
+}
 
-// Start-Animation nach dem Laden
-requestAnimationFrame(() => document.documentElement.classList.add("geladen"));
+window.addEventListener("scroll", planen, { passive: true });
+window.addEventListener("resize", planen);
+wenigBewegung.addEventListener("change", planen);
+aktualisieren();

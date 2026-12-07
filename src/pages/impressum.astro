@@ -3,16 +3,16 @@ import Basis from "../layouts/Basis.astro";
 import { profil } from "../data/profil";
 ---
 
-<Basis titel={`Impressum — ${profil.name}`} beschreibung="Impressum">
-  <article class="wrap max-w-3xl pt-32 pb-24 sm:pt-40">
+<Basis titel={`Impressum — ${profil.name}`} beschreibung="Impressum, Urheberrecht und Datenschutz für das Portfolio von Alexander Ismailov.">
+  <article class="wrap pt-32 pb-24 sm:pt-40">
     <a href="/" class="link text-sm text-muted">← Zurück zum Portfolio</a>
     <h1 class="mt-8 text-4xl font-medium tracking-tight sm:text-6xl">Impressum</h1>
 
-    <div class="mt-12 space-y-10 text-lg leading-relaxed">
+    <div class="mt-12 max-w-prose space-y-10 text-base leading-relaxed [overflow-wrap:anywhere] sm:text-lg">
       <section>
-        <h2 class="eyebrow mb-3">Anbieter</h2>
+        <h2 class="eyebrow mb-3">Anbieter und Verantwortlicher für den Datenschutz</h2>
         <address class="not-italic">
-          Alexander Ismailov<br />
+          {profil.name}<br />
           Cirksenastraße 9<br />
           26721 Emden<br />
           Deutschland
@@ -28,6 +28,105 @@ import { profil } from "../data/profil";
       <section>
         <h2 class="eyebrow mb-3">Wirtschafts-Identifikationsnummer</h2>
         <p>DE459301372-00001</p>
+      </section>
+
+      <section id="urheberrecht" class="space-y-4 border-t border-line pt-8" aria-labelledby="rechte-titel">
+        <h2 id="rechte-titel" class="text-3xl font-medium tracking-tight">Urheberrecht und Nutzung</h2>
+        <p>
+          Die Fotos, Filme, Grafiken, Texte und Musikstücke in diesem Portfolio sind Arbeitsproben.
+          Für meine eigenen schöpferischen Beiträge beanspruche ich, {profil.name}, die Urheberschaft.
+          Bereits eingeräumte Nutzungsrechte sowie die Rechte anderer Beteiligter und Dritter bleiben unberührt.
+        </p>
+        <p>
+          Du darfst meine Arbeiten oder Beiträge anderer nicht als deine eigenen ausgeben. Die Veröffentlichung hier erteilt
+          keine Erlaubnis, geschützte Inhalte zu kopieren, erneut hochzuladen, Bearbeitungen zu
+          veröffentlichen oder die Arbeiten in Werbung oder einem eigenen Portfolio zu verwenden.
+          Dafür brauchst du die vorherige Erlaubnis der jeweiligen Rechteinhaber, soweit die Nutzung
+          nicht schon gesetzlich oder vertraglich erlaubt ist. Eine Namensnennung allein genügt nicht.
+        </p>
+        <p>
+          Du möchtest eine Arbeit nutzen? Schreib mir an
+          <a class="link" href={`mailto:${profil.email}`}>{profil.email}</a>
+          und nenne das Werk und den geplanten Einsatz. Bei einer vereinbarten Nutzung meiner
+          Arbeiten möchte ich als {profil.name} genannt werden, sofern nichts anderes vereinbart ist.
+        </p>
+      </section>
+
+      <section id="datenschutz" class="space-y-6 border-t border-line pt-8" aria-labelledby="datenschutz-titel">
+        <h2 id="datenschutz-titel" class="text-3xl font-medium tracking-tight">Datenschutz</h2>
+        <p>
+          Verantwortlich ist {profil.name}. Meine Anschrift und Kontaktdaten stehen oben im Impressum.
+          Bei Fragen erreichst du mich unter <a class="link" href={`mailto:${profil.email}`}>{profil.email}</a>.
+        </p>
+        <section class="space-y-3">
+          <h3 class="text-xl font-medium">Besuch der Website</h3>
+          <p>
+            Ich nutze GitHub Pages von GitHub, Inc. (USA). Beim Abruf der Seite und ihrer Medien
+            erhalten GitHub und beteiligte Auslieferungsdienste technische Daten wie deine IP-Adresse,
+            den Zeitpunkt, die angeforderte Datei und Angaben zum Browser. Ohne diese Verbindung
+            kann die Website nicht ausgeliefert werden. Mein berechtigtes Interesse ist, mein Portfolio
+            zuverlässig und sicher bereitzustellen und Missbrauch abzuwehren (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <p>
+            <a class="link" href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages">GitHub Pages</a>
+            protokolliert IP-Adressen auch ohne GitHub-Konto zu Sicherheitszwecken. Ich führe keine
+            eigenen Zugriffsprotokolle. GitHub nennt für diese Protokolle keine feste Frist in der
+            Pages-Dokumentation. Maßgeblich sind insbesondere der Sicherheitszweck und gesetzliche Pflichten.
+          </p>
+          <p>
+            Daten können in den USA verarbeitet werden. GitHub, Inc. ist nach dem EU-US Data Privacy
+            Framework zertifiziert. Für davon erfasste Übermittlungen gilt der Angemessenheitsbeschluss
+            der EU-Kommission (Art. 45 DSGVO). Näheres zu Speicherung und Übermittlungen steht in der
+            <a class="link" href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.
+          </p>
+          <p>
+            Ich verwende keine Analyse- oder Werbe-Cookies und keine Tracking-Dienste. Schriften,
+            Bilder, Audio und Videos werden über diese Website geladen. Instagram und YouTube sind
+            nur verlinkt. Wenn du einem Link folgst, gelten dort die Datenschutzbestimmungen des Anbieters.
+          </p>
+        </section>
+        <section class="space-y-3">
+          <h3 class="text-xl font-medium">Kontakt per E-Mail oder Telefon</h3>
+          <p>
+            Wenn du mich kontaktierst, verarbeite ich deine Kontaktdaten und den Inhalt deiner
+            Anfrage, um dir zu antworten. Die Angaben sind freiwillig. Ohne Rückkontakt kann ich dir
+            nicht antworten. Bei einer Vertragsanbahnung auf deine Anfrage oder zur Vertragserfüllung
+            gilt Art. 6 Abs. 1 lit. b DSGVO. Sonstige Anfragen beantworte ich aufgrund meines berechtigten
+            Interesses an der Kommunikation mit Interessierten (Art. 6 Abs. 1 lit. f DSGVO).
+          </p>
+          <p>
+            An der Übermittlung sind Telefonanbieter bzw. für mein Postfach Apple iCloud Mail
+            (Apple Distribution International Ltd., Irland) beteiligt. Apple kann Daten auch in
+            den USA verarbeiten. Informationen zu den verwendeten Garantien, insbesondere
+            EU-Standardvertragsklauseln (Art. 46 DSGVO), und zum Bezug einer Kopie findest du in der
+            <a class="link" href="https://www.apple.com/legal/privacy/de-ww/">Datenschutzerklärung von Apple</a>.
+          </p>
+          <p>
+            Ich lösche Anfragen nach abschließender Bearbeitung, sobald die Daten nicht mehr für
+            den Vertrag oder die Durchsetzung oder Abwehr von Ansprüchen erforderlich sind.
+            Gesetzlich aufbewahrungspflichtige Unterlagen bewahre ich bis zum Ablauf der jeweiligen
+            Frist auf (Art. 6 Abs. 1 lit. c DSGVO).
+          </p>
+        </section>
+        <section class="space-y-3">
+          <h3 class="text-xl font-medium">Deine Rechte</h3>
+          <p>
+            Du kannst nach Maßgabe der DSGVO Auskunft, Berichtigung, Löschung, Einschränkung der
+            Verarbeitung und Datenübertragbarkeit verlangen. Du kannst dich auch bei einer
+            Datenschutzaufsichtsbehörde beschweren, etwa beim
+            <a class="link" href="https://www.lfd.niedersachsen.de/startseite/beschwerde/beschwerdeformular-191364.html">Landesbeauftragten für den Datenschutz Niedersachsen</a>.
+          </p>
+        </section>
+        <aside class="space-y-3 border-l-2 border-ink pl-5" aria-labelledby="widerspruch">
+          <h3 id="widerspruch" class="text-xl font-medium">Dein Widerspruchsrecht</h3>
+          <p>
+            Bei einer Verarbeitung aufgrund berechtigter Interessen kannst du aus Gründen deiner
+            besonderen Situation jederzeit widersprechen (Art. 21 Abs. 1 DSGVO), zum Beispiel per
+            <a class="link" href={`mailto:${profil.email}`}>E-Mail</a>. Ich verarbeite die Daten dann
+            nur weiter, wenn ich zwingende, überwiegende schutzwürdige Gründe nachweisen kann
+            oder die Daten für die Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen brauche.
+          </p>
+        </aside>
       </section>
     </div>
   </article>
